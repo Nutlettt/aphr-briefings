@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "slug": "5-km-sw-of-manhattan-beach-ca-2026-ci41581136-01d20782",
+  "title": "5 km SW of Manhattan Beach, CA",
+  "event_type": "Earthquake",
+  "event_date": "2026-11-28",
+  "tag": "Snapshot briefing",
+  "meta": "2026-11-28 · 16 sources · 21/87 facts cited",
+  "description": "Automated APHR products for 5 km SW of Manhattan Beach, CA.",
+  "products": [
+    {
+      "slug": "snapshot-20261128-220000z",
+      "title": "Snapshot briefing · Nov 28, 2026 22:00 UTC",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-11-28T22:37:57.422416Z",
+      "counts": {
+        "facts_cited": 21,
+        "facts_total": 87,
+        "sources": 16
+      },
+      "summary": "Website-ready APHR snapshot briefing with 16 sources and 21/87 cited facts.",
+      "manifest_path": "products/snapshot-20261128-220000z/manifest.json",
+      "snapshot_time": "2026-11-28T22:00:00Z"
+    }
+  ],
+  "latest_product_slug": "snapshot-20261128-220000z"
+}
