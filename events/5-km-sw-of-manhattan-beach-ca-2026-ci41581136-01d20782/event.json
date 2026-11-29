@@ -35,7 +35,21 @@
       "summary": "Website-ready APHR snapshot briefing with 23 sources and 30/121 cited facts.",
       "manifest_path": "products/snapshot-20261129-080000z/manifest.json",
       "snapshot_time": "2026-11-29T08:00:00Z"
+    },
+    {
+      "slug": "snapshot-20261129-200000z",
+      "title": "Snapshot briefing · Nov 29, 2026 20:00 UTC",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-11-29T20:05:49.490599Z",
+      "counts": {
+        "facts_cited": 25,
+        "facts_total": 146,
+        "sources": 18
+      },
+      "summary": "Website-ready APHR snapshot briefing with 18 sources and 25/146 cited facts.",
+      "manifest_path": "products/snapshot-20261129-200000z/manifest.json",
+      "snapshot_time": "2026-11-29T20:00:00Z"
     }
   ],
-  "latest_product_slug": "snapshot-20261129-080000z"
+  "latest_product_slug": "snapshot-20261129-200000z"
 }
