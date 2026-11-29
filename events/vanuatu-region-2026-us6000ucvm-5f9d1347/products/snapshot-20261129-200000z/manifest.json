@@ -1,0 +1,62 @@
+{
+  "counts": {
+    "facts_cited": 4,
+    "facts_total": 7,
+    "sources": 4
+  },
+  "assets": {
+    "intensity_image": "assets/intensity.jpg",
+    "pager_images": [
+      "assets/pager_1.png",
+      "assets/pager_2.png"
+    ]
+  },
+  "content_path": "content.html",
+  "event_date": "2026-11-23",
+  "sections": [
+    {
+      "id": "introduction",
+      "title": "Introduction"
+    },
+    {
+      "id": "building",
+      "title": "Building Damage"
+    },
+    {
+      "id": "infrastructure",
+      "title": "Infrastructure Impact"
+    },
+    {
+      "id": "resilience",
+      "title": "Resilience and Recovery"
+    },
+    {
+      "id": "references",
+      "title": "References"
+    }
+  ],
+  "event_title": "Vanuatu region",
+  "bundle_type": "aphr_web_product",
+  "product_type": "snapshot_briefing",
+  "generated_at": "2026-11-29T20:07:50.297851Z",
+  "schema_version": "1.0",
+  "title": "Vanuatu region",
+  "evidence": {
+    "package_id": "pkg_28c69659e4463173e1f8a5c66667cd1b91bcab5f8eef81287da261798e3d19bc",
+    "schema_version": "1.0",
+    "event_context_hash": "08ef18ee509388b528e79ad95807072ce587920ff1f9f6c443fe148c3d709770"
+  },
+  "event": {
+    "event_id": "us6000ucvm",
+    "event_context_hash": "08ef18ee509388b528e79ad95807072ce587920ff1f9f6c443fe148c3d709770"
+  },
+  "snapshot": {
+    "event_id": "us6000ucvm",
+    "run_id": "us6000ucvm__20261129T200000Z",
+    "snapshot_id": "us6000ucvm__20261129T200000Z",
+    "snapshot_time": "2026-11-29T20:00:00Z",
+    "status": "completed"
+  },
+  "event_slug": "vanuatu-region-2026-us6000ucvm-5f9d1347",
+  "product_slug": "snapshot-20261129-200000z"
+}
