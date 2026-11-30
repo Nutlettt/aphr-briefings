@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "slug": "295-km-ese-of-attu-station-alaska-2026-us6000uee5-ef47d2ab",
+  "title": "295 km ESE of Attu Station, Alaska",
+  "event_type": "Earthquake",
+  "event_date": "2026-11-29",
+  "tag": "Snapshot briefing",
+  "meta": "2026-11-29 · 10 sources · 12/30 facts cited",
+  "description": "Automated APHR products for 295 km ESE of Attu Station, Alaska.",
+  "products": [
+    {
+      "slug": "snapshot-20261130-080000z",
+      "title": "Snapshot briefing · Nov 30, 2026 08:00 UTC",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-11-30T08:12:56.900727Z",
+      "counts": {
+        "facts_cited": 12,
+        "facts_total": 30,
+        "sources": 10
+      },
+      "summary": "Website-ready APHR snapshot briefing with 10 sources and 12/30 cited facts.",
+      "manifest_path": "products/snapshot-20261130-080000z/manifest.json",
+      "snapshot_time": "2026-11-30T08:00:00Z"
+    }
+  ],
+  "latest_product_slug": "snapshot-20261130-080000z"
+}
