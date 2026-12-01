@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "slug": "4-km-ese-of-nueva-palestina-mexico-2026-us6000uei4-cbb56aca",
+  "title": "4 km ESE of Nueva Palestina, Mexico",
+  "event_type": "Earthquake",
+  "event_date": "2026-11-30",
+  "tag": "Snapshot briefing",
+  "meta": "2026-11-30 · 11 sources · 12/20 facts cited",
+  "description": "Automated APHR products for 4 km ESE of Nueva Palestina, Mexico.",
+  "products": [
+    {
+      "slug": "snapshot-20261201-000000z",
+      "title": "Snapshot briefing · Dec 1, 2026",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-12-01T00:14:18.825082Z",
+      "counts": {
+        "facts_cited": 12,
+        "facts_total": 20,
+        "sources": 11
+      },
+      "summary": "Website-ready APHR snapshot briefing with 11 sources and 12/20 cited facts.",
+      "manifest_path": "products/snapshot-20261201-000000z/manifest.json",
+      "snapshot_time": "2026-12-01T00:00:00Z"
+    }
+  ],
+  "latest_product_slug": "snapshot-20261201-000000z"
+}
