@@ -1,0 +1,62 @@
+{
+  "content_path": "content.html",
+  "bundle_type": "aphr_web_product",
+  "counts": {
+    "facts_cited": 11,
+    "facts_total": 35,
+    "sources": 11
+  },
+  "title": "62 km NNW of Yelizovo, Russia",
+  "event_title": "62 km NNW of Yelizovo, Russia",
+  "generated_at": "2026-12-02T00:04:48.810964Z",
+  "sections": [
+    {
+      "id": "introduction",
+      "title": "Introduction"
+    },
+    {
+      "id": "building",
+      "title": "Building Damage"
+    },
+    {
+      "id": "infrastructure",
+      "title": "Infrastructure Impact"
+    },
+    {
+      "id": "resilience",
+      "title": "Resilience and Recovery"
+    },
+    {
+      "id": "references",
+      "title": "References"
+    }
+  ],
+  "schema_version": "1.0",
+  "assets": {
+    "intensity_image": "assets/intensity.jpg",
+    "pager_images": [
+      "assets/pager_1.png",
+      "assets/pager_2.png"
+    ]
+  },
+  "product_type": "snapshot_briefing",
+  "event_date": "2026-11-29",
+  "evidence": {
+    "package_id": "pkg_28d33ac7d5f9f050067ab93cb442ebed55fd6897b098ea349e98c4fe9ec3b398",
+    "schema_version": "1.0",
+    "event_context_hash": "077ec7473c726a419bb7c6a937d52f640417459bade1606fbf274b2eb6ed0066"
+  },
+  "event": {
+    "event_id": "us6000ue3p",
+    "event_context_hash": "077ec7473c726a419bb7c6a937d52f640417459bade1606fbf274b2eb6ed0066"
+  },
+  "snapshot": {
+    "event_id": "us6000ue3p",
+    "run_id": "us6000ue3p__20261202T000000Z",
+    "snapshot_id": "us6000ue3p__20261202T000000Z",
+    "snapshot_time": "2026-12-02T00:00:00Z",
+    "status": "completed"
+  },
+  "event_slug": "62-km-nnw-of-yelizovo-russia-2026-us6000ue3p-1ee73712",
+  "product_slug": "snapshot-20261202-000000z"
+}
