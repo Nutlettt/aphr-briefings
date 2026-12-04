@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-12-04T00:14:53.569119Z",
+  "content_path": "content.html",
+  "title": "4 km ESE of Nueva Palestina, Mexico",
+  "event_date": "2026-11-30",
+  "schema_version": "1.0",
+  "sections": [
+    {
+      "id": "introduction",
+      "title": "Introduction"
+    },
+    {
+      "id": "building",
+      "title": "Building Damage"
+    },
+    {
+      "id": "infrastructure",
+      "title": "Infrastructure Impact"
+    },
+    {
+      "id": "resilience",
+      "title": "Resilience and Recovery"
+    },
+    {
+      "id": "references",
+      "title": "References"
+    }
+  ],
+  "bundle_type": "aphr_web_product",
+  "assets": {
+    "intensity_image": "assets/intensity.jpg",
+    "pager_images": [
+      "assets/pager_1.png",
+      "assets/pager_2.png"
+    ]
+  },
+  "event_title": "4 km ESE of Nueva Palestina, Mexico",
+  "product_type": "snapshot_briefing",
+  "counts": {
+    "facts_cited": 11,
+    "facts_total": 23,
+    "sources": 8
+  },
+  "evidence": {
+    "package_id": "pkg_4519432b4ca2e7c986099c5b6c7d9cd47e61fa937e64515f9ad262133e6474b4",
+    "schema_version": "1.0",
+    "event_context_hash": "52350dd1eb0eb729f43260a09011a97e475774cc5bd86d24e850b5cf9b42e7cd"
+  },
+  "event": {
+    "event_id": "us6000uei4",
+    "event_context_hash": "52350dd1eb0eb729f43260a09011a97e475774cc5bd86d24e850b5cf9b42e7cd"
+  },
+  "snapshot": {
+    "event_id": "us6000uei4",
+    "run_id": "us6000uei4__20261204T000000Z",
+    "snapshot_id": "us6000uei4__20261204T000000Z",
+    "snapshot_time": "2026-12-04T00:00:00Z",
+    "status": "completed"
+  },
+  "event_slug": "4-km-ese-of-nueva-palestina-mexico-2026-us6000uei4-cbb56aca",
+  "product_slug": "snapshot-20261204-000000z"
+}
