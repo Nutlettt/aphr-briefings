@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../assets/vendor/maplibre-gl/maplibre-gl.css?v={{ asset_version }}">
   <link rel="stylesheet" href="../assets/css/map.css?v={{ asset_version }}">
 </head>
-<body class="page-map" data-theme="light">
+<body class="page-map" data-theme="light" data-projection="globe">
   <a class="skip-link" href="#event-list">Skip to event list</a>
 
   <div class="map-app" id="map-app" data-events-url="../data/events.geojson?v={{ data_version }}" data-site-root="../">
@@ -105,8 +105,7 @@
         </section>
 
         <footer class="panel-footer">
-          <p>Briefings are preliminary and generated automatically from public sources. They are not official damage assessments.</p>
-          <p>Khalid M. Mosalam and Guanren Zhou · UC Berkeley</p>
+          <p>Automated briefings can contain mistakes. Check important details.</p>
         </footer>
       </div>
     </aside>
@@ -124,8 +123,9 @@
         <button type="button" class="tool-button" id="tool-fit" aria-label="Show all events" data-tip="Show all events">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.25 7.5v-2a1.25 1.25 0 0 1 1.25-1.25h2M12.5 4.25h2a1.25 1.25 0 0 1 1.25 1.25v2M15.75 12.5v2a1.25 1.25 0 0 1-1.25 1.25h-2M7.5 15.75h-2a1.25 1.25 0 0 1-1.25-1.25v-2"/></svg>
         </button>
-        <button type="button" class="tool-button" id="tool-projection" aria-pressed="false" aria-label="Globe view" data-tip="Globe view">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M3.5 10h13M10 3.5c2.4 2.1 2.4 10.9 0 13M10 3.5c-2.4 2.1-2.4 10.9 0 13"/></svg>
+        <button type="button" class="tool-button" id="tool-projection" aria-label="Flat map" data-tip="Flat map">
+          <svg class="icon-flat" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.75 5.75 8 4l4 1.75L16.25 4v10.25L12 16l-4-1.75L3.75 16V5.75ZM8 4v10.25M12 5.75V16"/></svg>
+          <svg class="icon-globe" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M3.5 10h13M10 3.5c2.4 2.1 2.4 10.9 0 13M10 3.5c-2.4 2.1-2.4 10.9 0 13"/></svg>
         </button>
         <button type="button" class="tool-button" id="tool-theme" aria-label="Dark appearance" data-tip="Dark appearance">
           <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.1"/><path d="M10 2.9v1.6M10 15.5v1.6M2.9 10h1.6M15.5 10h1.6M5 5l1.1 1.1M13.9 13.9 15 15M5 15l1.1-1.1M13.9 6.1 15 5"/></svg>
