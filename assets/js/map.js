@@ -80,6 +80,7 @@ const BASEMAP = {
     },
   },
 };
+const DEFAULT_PROJECTION = "globe";
 const PIN_INK = "rgba(0, 0, 0, 0.82)";
 const THEME_KEY = "aphr-map-appearance";
 const THEME_COLOR = { light: "#f5f5f7", dark: "#1c1c1e" };
@@ -111,7 +112,7 @@ const state = {
   selected: null,
   hovered: null,
   theme: "light",
-  projection: "mercator",
+  projection: DEFAULT_PROJECTION,
 };
 
 let map = null;
@@ -1107,15 +1108,48 @@ function eventExtent(events) {
   };
 }
 
+// A globe shows about half the world. Face it toward the longitude that keeps
+// the most events in view, and among equals the one they sit closest to.
+function globeLongitude(events) {
+  const longitudes = events.filter((event) => event.lngLat).map((event) => event.lngLat[0]);
+  let best = 0;
+  let bestScore = -Infinity;
+  for (let center = -180; center < 180; center += 5) {
+    const offsets = longitudes
+      .map((longitude) => Math.abs(((longitude - center + 540) % 360) - 180))
+      .filter((offset) => offset <= 70);
+    const spread = offsets.reduce((sum, offset) => sum + offset, 0) / (offsets.length || 1);
+    const score = offsets.length * 1000 - spread;
+    if (score > bestScore) {
+      best = center;
+      bestScore = score;
+    }
+  }
+  return best;
+}
+
+// The zoom at which the globe's disc fills most of the area the panel and
+// controls leave free. The disc is about 600 px across at zoom 2.1.
+function globeZoom() {
+  const padding = viewPadding();
+  const box = map.getContainer().getBoundingClientRect();
+  const free = Math.min(
+    box.width - padding.left - padding.right,
+    box.height - padding.top - padding.bottom,
+  );
+  return Math.max(0.4, Math.min(3, 2.1 + Math.log2((Math.max(free, 120) * 0.9) / 600)));
+}
+
 function fitToEvents({ animate = true } = {}) {
   if (!map) return;
-  const extent = eventExtent(state.filtered.length ? state.filtered : state.events);
+  const events = state.filtered.length ? state.filtered : state.events;
+  const extent = eventExtent(events);
   const duration = animate && !REDUCED_MOTION.matches ? 900 : 0;
   if (!extent) return;
   if (state.projection === "globe") {
     map.easeTo({
-      center: [(extent.west + extent.east) / 2, Math.max(-35, Math.min(35, (extent.south + extent.north) / 2))],
-      zoom: NARROW.matches ? 1.1 : 2.1,
+      center: [globeLongitude(events), Math.max(-35, Math.min(35, (extent.south + extent.north) / 2))],
+      zoom: globeZoom(),
       duration,
     });
     return;
@@ -1243,7 +1277,7 @@ function applyProjection(projection, { refit = true } = {}) {
   const next = state.projection === "globe" ? "Flat map" : "Globe view";
   button.setAttribute("aria-label", next);
   button.dataset.tip = next;
-  button.setAttribute("aria-pressed", String(state.projection === "globe"));
+  document.body.dataset.projection = state.projection;
   if (map) {
     map.setProjection({ type: state.projection });
     if (refit) fitToEvents();
@@ -1384,11 +1418,6 @@ function exportImage() {
 
 /* ---------- URL state ---------- */
 
-// A portrait phone cannot show the whole flat world, so it starts on the globe.
-function defaultProjection() {
-  return NARROW.matches ? "globe" : "mercator";
-}
-
 function writeUrl() {
   const params = new URLSearchParams();
   if (state.time !== "all") params.set("time", state.time);
@@ -1400,7 +1429,7 @@ function writeUrl() {
   if (state.alerts.size) params.set("alert", [...state.alerts].join(","));
   if (state.regions.size) params.set("region", [...state.regions][0]);
   if (state.sort !== "time") params.set("sort", state.sort);
-  if (state.projection !== defaultProjection()) params.set("view", state.projection === "globe" ? "globe" : "map");
+  if (state.projection !== DEFAULT_PROJECTION) params.set("view", state.projection === "globe" ? "globe" : "map");
   if (state.selected) params.set("event", state.selected);
   const hash = params.toString();
   history.replaceState(null, "", hash ? `#${hash}` : location.pathname + location.search);
@@ -1466,7 +1495,7 @@ async function start() {
     input.max = state.magBounds[1];
   }
 
-  state.projection = defaultProjection();
+  state.projection = DEFAULT_PROJECTION;
   readUrl();
   const initial = state.selected;
   state.selected = null;
