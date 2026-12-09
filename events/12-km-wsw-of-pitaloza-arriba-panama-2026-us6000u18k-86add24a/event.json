@@ -177,5 +177,21 @@
       "snapshot_time": "2026-10-15T16:00:00Z"
     }
   ],
-  "latest_product_slug": "snapshot-20261015-160000z"
+  "latest_product_slug": "snapshot-20261015-160000z",
+  "origin": {
+    "source": "usgs",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u18k",
+    "event_id": "us6000u18k",
+    "time_utc": "2026-10-09T17:56:05Z",
+    "latitude": 7.6069,
+    "longitude": -80.7566,
+    "depth_km": 10.0,
+    "magnitude": 7.7,
+    "magnitude_type": "mww",
+    "place": "10 km WSW of Pitaloza Arriba, Panama",
+    "country_name": "Panama",
+    "country_code": "PA",
+    "pager_alert": "orange",
+    "as_of": "2026-12-09T06:54:41Z"
+  }
 }

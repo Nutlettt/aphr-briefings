@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
+import hashlib
 import json
 from html import escape
 from pathlib import Path
@@ -12,7 +13,10 @@ import re
 from typing import Any, Dict, Iterable, List
 from urllib.parse import urlsplit
 
+from event_origin import normalize_origin, region_for
+
 ROOT = Path(__file__).resolve().parents[1]
+MAP_ASSET_VERSION = "20261209-map"
 _TEMPLATE_TOKEN = re.compile(r"{{\s*([a-z][a-z0-9_]*)\s*}}")
 _TEMPLATE_LINE = re.compile(
     r"^[ \t]*{{\s*([a-z][a-z0-9_]*)\s*}}[ \t]*$", re.MULTILINE
@@ -679,6 +683,103 @@ def _build_event_page(event: Dict[str, Any]) -> None:
     print(f"BUILT {Path(event['_dir']) / 'index.html'}")
 
 
+def _map_feature(event: Dict[str, Any]) -> Dict[str, Any]:
+    """Describe one event for the map as a GeoJSON feature.
+
+    An event without a usable origin keeps a ``null`` geometry so it still
+    appears in the event list beside the map.
+    """
+    slug = str(event["slug"])
+    origin = normalize_origin(event.get("origin"))
+    products = _current_products(event)
+    snapshots = [product for product in products if _is_snapshot_product(product)]
+    snapshot_times = sorted(
+        filter(None, (_sort_datetime(product.get("snapshot_time") or product.get("generated_at")) for product in snapshots))
+    )
+    properties: Dict[str, Any] = {
+        "slug": slug,
+        "title": str(event.get("title", slug)),
+        "href": f"events/{slug}/",
+        "event_type": str(event.get("event_type", "APHR event")),
+        "event_date": str(event.get("event_date") or event.get("sort_date") or "") or None,
+        "time_utc": origin["time_utc"] if origin else None,
+        "magnitude": origin["magnitude"] if origin else None,
+        "magnitude_type": origin["magnitude_type"] if origin else None,
+        "depth_km": origin["depth_km"] if origin else None,
+        "place": origin["place"] if origin else None,
+        "country": origin["country_name"] if origin else None,
+        "region": region_for(origin) if origin else None,
+        "pager_alert": origin["pager_alert"] if origin else None,
+        "pager_as_of": origin["as_of"] if origin else None,
+        "source_url": origin["source_url"] if origin else None,
+        "snapshots": len(snapshots),
+        "latest_snapshot": snapshot_times[-1] if snapshot_times else None,
+        "temporal_analysis": any(_is_temporal_product(product) for product in products),
+        "expert_reviewed": any(
+            isinstance(product.get("expert_review"), dict)
+            and product["expert_review"].get("reviewers")
+            for product in products
+        ),
+    }
+    geometry = (
+        {"type": "Point", "coordinates": [origin["longitude"], origin["latitude"]]}
+        if origin
+        else None
+    )
+    return {"type": "Feature", "id": slug, "geometry": geometry, "properties": properties}
+
+
+def _map_feature_sort_key(feature: Dict[str, Any]) -> tuple[str, str]:
+    properties = feature["properties"]
+    return (
+        _sort_datetime(properties["time_utc"] or properties["event_date"]),
+        properties["slug"],
+    )
+
+
+def _build_event_map(events: Iterable[Dict[str, Any]]) -> None:
+    """Write the map data file and the interactive map page."""
+    features = sorted(
+        (_map_feature(event) for event in events),
+        key=_map_feature_sort_key,
+        reverse=True,
+    )
+    data = json.dumps(
+        {"type": "FeatureCollection", "features": features},
+        indent=1,
+        ensure_ascii=False,
+    ) + "\n"
+    data_path = ROOT / "data" / "events.geojson"
+    _write(data_path, data)
+    print(f"BUILT {data_path}")
+
+    static_items = "\n".join(
+        (
+            f'<li><a href="../{escape(feature["properties"]["href"], quote=True)}">'
+            f'{escape(feature["properties"]["title"])}</a>'
+            + (
+                f' ({_format_date(feature["properties"]["event_date"])})'
+                if feature["properties"]["event_date"]
+                else ""
+            )
+            + "</li>"
+        )
+        for feature in features
+    )
+    page = _template(
+        "map.html",
+        {
+            "page_title": "APHR Event Map",
+            "asset_version": MAP_ASSET_VERSION,
+            "data_version": hashlib.sha256(data.encode("utf-8")).hexdigest()[:12],
+            "static_event_list": static_items,
+        },
+    )
+    page_path = ROOT / "map" / "index.html"
+    _write(page_path, page)
+    print(f"BUILT {page_path}")
+
+
 def build_site() -> None:
     events = _read_events()
     if not events:
@@ -713,6 +814,8 @@ def build_site() -> None:
         for product in event.get("products", []):
             _build_product_page(event, product)
         _build_event_page(event)
+
+    _build_event_map(events)
 
 
 def main(argv=None) -> int:

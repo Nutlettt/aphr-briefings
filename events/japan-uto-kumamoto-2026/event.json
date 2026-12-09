@@ -23,5 +23,21 @@
       "snapshot_time": "2026-08-01T05:23:10Z"
     }
   ],
-  "latest_product_slug": "snapshot-20260801"
+  "latest_product_slug": "snapshot-20260801",
+  "origin": {
+    "source": "usgs",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tgb9",
+    "event_id": "us6000tgb9",
+    "time_utc": "2026-07-28T07:27:14Z",
+    "latitude": 32.6177,
+    "longitude": 130.6601,
+    "depth_km": 8.0,
+    "magnitude": 6.8,
+    "magnitude_type": "mww",
+    "place": "The 2026 Kumamoto Region, Japan Earthquake",
+    "country_name": "Japan",
+    "country_code": "JP",
+    "pager_alert": "red",
+    "as_of": "2026-12-09T06:54:41Z"
+  }
 }

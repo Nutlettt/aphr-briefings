@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>APHR Event Map</title>
+  <meta name="description" content="Interactive world map of hazard events covered by preliminary automated post-hazard reconnaissance (APHR) briefings.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" id="theme-color" content="#f5f5f7">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f5f5f7'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23ff9500' opacity='.22'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff9500' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/vendor/maplibre-gl/maplibre-gl.css?v=20261209-map">
+  <link rel="stylesheet" href="../assets/css/map.css?v=20261209-map">
+</head>
+<body class="page-map" data-theme="light">
+  <a class="skip-link" href="#event-list">Skip to event list</a>
+
+  <div class="map-app" id="map-app" data-events-url="../data/events.geojson?v=8f91c90c71c4" data-site-root="../">
+    <div class="map-stage" id="map" aria-label="World map of APHR events"></div>
+
+    <aside class="map-panel" id="map-panel" data-state="open" aria-label="Events and filters">
+      <button type="button" class="panel-handle" id="panel-handle" aria-controls="panel-body" aria-expanded="true">
+        <span class="panel-handle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Show or hide the event list</span>
+      </button>
+
+      <header class="panel-header">
+        <a class="panel-home" href="../">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M9.75 3.25 5 8l4.75 4.75"/></svg>
+          APHR Events
+        </a>
+        <h1 class="panel-title">Event Map</h1>
+        <p class="panel-lede">Select an event to read its APHR briefing.</p>
+      </header>
+
+      <div class="panel-body" id="panel-body">
+        <section class="filters" aria-labelledby="filters-title">
+          <h2 class="visually-hidden" id="filters-title">Filters</h2>
+
+          <div class="filter-group" role="group" aria-labelledby="filter-time-label">
+            <div class="filter-head">
+              <span class="filter-label" id="filter-time-label">Time</span>
+            </div>
+            <div class="segmented" id="filter-time">
+              <button type="button" data-time="all" aria-pressed="true">All</button>
+              <button type="button" data-time="30d" aria-pressed="false">30 days</button>
+              <button type="button" data-time="90d" aria-pressed="false">90 days</button>
+              <button type="button" data-time="1y" aria-pressed="false">1 year</button>
+              <button type="button" data-time="custom" aria-pressed="false">Custom</button>
+            </div>
+            <div class="date-range" id="filter-dates" hidden>
+              <label><span>From</span><input type="date" id="filter-from"></label>
+              <label><span>To</span><input type="date" id="filter-to"></label>
+            </div>
+          </div>
+
+          <div class="filter-group" role="group" aria-labelledby="filter-mag-label">
+            <div class="filter-head">
+              <span class="filter-label" id="filter-mag-label">Magnitude</span>
+              <output class="filter-value" id="filter-mag-value" for="filter-mag-min filter-mag-max"></output>
+            </div>
+            <div class="range-dual" id="filter-mag">
+              <div class="range-track" aria-hidden="true"><div class="range-fill" id="filter-mag-fill"></div></div>
+              <input type="range" id="filter-mag-min" aria-label="Minimum magnitude" step="0.1">
+              <input type="range" id="filter-mag-max" aria-label="Maximum magnitude" step="0.1">
+            </div>
+          </div>
+
+          <div class="filter-group" role="group" aria-labelledby="filter-alert-label">
+            <div class="filter-head">
+              <span class="filter-label" id="filter-alert-label">PAGER alert</span>
+              <button type="button" class="info-button" id="pager-info-button" aria-expanded="false" aria-controls="pager-info" aria-label="About PAGER alert levels">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.25v3.5"/><circle class="dot" cx="8" cy="5" r=".6"/></svg>
+              </button>
+            </div>
+            <p class="filter-note" id="pager-info" hidden>USGS PAGER estimates an earthquake's likely fatalities and economic losses. The map shows each event's alert level as of its latest APHR snapshot; USGS may revise it later.</p>
+            <div class="chips" id="filter-alert"></div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-head">
+              <label class="filter-label" for="filter-region">Region</label>
+            </div>
+            <span class="select-wrap"><select id="filter-region"></select></span>
+          </div>
+        </section>
+
+        <section class="results" aria-labelledby="results-title">
+          <div class="results-bar">
+            <h2 class="results-count" id="results-title"><span id="result-count" aria-live="polite">Events</span></h2>
+            <button type="button" class="text-button" id="filters-reset" hidden>Clear filters</button>
+            <label class="sort-control select-wrap">
+              <span class="visually-hidden">Sort events</span>
+              <select id="sort-select">
+                <option value="time">Newest first</option>
+                <option value="magnitude">Largest first</option>
+              </select>
+            </label>
+          </div>
+          <ol class="event-list" id="event-list"></ol>
+          <div class="empty-state" id="empty-state" hidden>
+            <p class="empty-title">No events match</p>
+            <p>Try widening the filters.</p>
+            <button type="button" class="pill-button" id="empty-reset">Clear filters</button>
+          </div>
+        </section>
+
+        <footer class="panel-footer">
+          <p>Briefings are preliminary and generated automatically from public sources. They are not official damage assessments.</p>
+          <p>Khalid M. Mosalam and Guanren Zhou · UC Berkeley</p>
+        </footer>
+      </div>
+    </aside>
+
+    <div class="map-toolbar" role="toolbar" aria-label="Map controls">
+      <div class="tool-group">
+        <button type="button" class="tool-button" id="tool-zoom-in" aria-label="Zoom in" data-tip="Zoom in">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.75v10.5M4.75 10h10.5"/></svg>
+        </button>
+        <button type="button" class="tool-button" id="tool-zoom-out" aria-label="Zoom out" data-tip="Zoom out">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.75 10h10.5"/></svg>
+        </button>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool-button" id="tool-fit" aria-label="Show all events" data-tip="Show all events">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.25 7.5v-2a1.25 1.25 0 0 1 1.25-1.25h2M12.5 4.25h2a1.25 1.25 0 0 1 1.25 1.25v2M15.75 12.5v2a1.25 1.25 0 0 1-1.25 1.25h-2M7.5 15.75h-2a1.25 1.25 0 0 1-1.25-1.25v-2"/></svg>
+        </button>
+        <button type="button" class="tool-button" id="tool-projection" aria-pressed="false" aria-label="Globe view" data-tip="Globe view">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M3.5 10h13M10 3.5c2.4 2.1 2.4 10.9 0 13M10 3.5c-2.4 2.1-2.4 10.9 0 13"/></svg>
+        </button>
+        <button type="button" class="tool-button" id="tool-theme" aria-label="Dark appearance" data-tip="Dark appearance">
+          <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.1"/><path d="M10 2.9v1.6M10 15.5v1.6M2.9 10h1.6M15.5 10h1.6M5 5l1.1 1.1M13.9 13.9 15 15M5 15l1.1-1.1M13.9 6.1 15 5"/></svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.9 11.7A6.4 6.4 0 0 1 8.3 4.1a6.4 6.4 0 1 0 7.6 7.6Z"/></svg>
+        </button>
+        <button type="button" class="tool-button" id="tool-export" aria-label="Download map image" data-tip="Download image">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.75v8.5M6.75 9.25 10 12.5l3.25-3.25M4.75 15.75h10.5"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="map-legend" id="map-legend" aria-label="Map legend">
+      <div class="legend-block legend-magnitude" aria-hidden="true">
+        <span class="legend-label">Magnitude</span>
+        <span class="legend-sizes" id="legend-sizes"></span>
+      </div>
+      <div class="legend-block">
+        <span class="legend-label">PAGER alert</span>
+        <ul class="legend-alerts" id="legend-alerts"></ul>
+      </div>
+    </div>
+
+    <div class="card-sheet" id="card-sheet" hidden></div>
+    <div class="map-status" id="map-status" role="status" hidden></div>
+  </div>
+
+  <noscript>
+    <div class="noscript-list">
+      <h1>APHR Event Map</h1>
+      <p>The interactive map needs JavaScript. These events have APHR briefings:</p>
+      <ul>
+      <li><a href="../events/4-km-ese-of-nueva-palestina-mexico-2026-us6000uei4-cbb56aca/">4 km ESE of Nueva Palestina, Mexico</a> (Nov 30, 2026)</li>
+<li><a href="../events/295-km-ese-of-attu-station-alaska-2026-us6000uee5-ef47d2ab/">295 km ESE of Attu Station, Alaska</a> (Nov 29, 2026)</li>
+<li><a href="../events/5-km-sw-of-manhattan-beach-ca-2026-ci41581136-01d20782/">5 km SW of Manhattan Beach, CA</a> (Nov 28, 2026)</li>
+<li><a href="../events/62-km-nnw-of-yelizovo-russia-2026-us6000ue3p-1ee73712/">62 km NNW of Yelizovo, Russia</a> (Nov 29, 2026)</li>
+<li><a href="../events/vanuatu-region-2026-us6000ucvm-5f9d1347/">Vanuatu region</a> (Nov 23, 2026)</li>
+<li><a href="../events/12-km-wsw-of-pitaloza-arriba-panama-2026-us6000u18k-86add24a/">12 km WSW of Pitaloza Arriba, Panama</a> (Oct 9, 2026)</li>
+<li><a href="../events/68-km-nnw-of-ende-indonesia-2026-us6000tkt2-382efeea/">2026 Ende–Flores, Indonesia</a> (Aug 15, 2026)</li>
+<li><a href="../events/3-km-n-of-san-leandro-ca-2026-nc75417557-89163e5e/">2026 San Leandro, California</a> (Aug 13, 2026)</li>
+<li><a href="../events/5-km-s-of-san-jose-del-palmar-colombia-2026-us6000tjl2-f3193242/">2026 San José del Palmar, Colombia</a> (Aug 10, 2026)</li>
+<li><a href="../events/39-km-nne-of-suez-egypt-2026-us6000thpb-868a18fb/">2026 Suez, Egypt</a> (Aug 3, 2026)</li>
+<li><a href="../events/japan-uto-kumamoto-2026/">2026 Uto–Kumamoto (Kyushu), Japan</a> (Jul 28, 2026)</li>
+<li><a href="../events/venezuela-yumare-2026/">2026 Yumare, Venezuela</a> (Jun 24, 2026)</li>
+<li><a href="../events/california-redwood-valley-2026/">2026 Redwood Valley, California</a> (Jun 24, 2026)</li>
+<li><a href="../events/philippines-kablalan-2026/">2026 Kablalan, Philippines</a> (Jun 8, 2026)</li>
+<li><a href="../events/japan-noto-peninsula-2024/">2024 Noto Peninsula, Japan</a> (Jan 1, 2024)</li>
+      </ul>
+      <p><a href="../">Back to APHR Events</a></p>
+    </div>
+  </noscript>
+
+  <script type="module" src="../assets/js/map.js?v=20261209-map"></script>
+</body>
+</html>

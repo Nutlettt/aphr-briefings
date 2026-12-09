@@ -23,5 +23,21 @@
       "snapshot_time": "2026-08-17T05:00:00Z"
     }
   ],
-  "latest_product_slug": "snapshot-20260817-050000z-curated-v1"
+  "latest_product_slug": "snapshot-20260817-050000z-curated-v1",
+  "origin": {
+    "source": "usgs",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75417557",
+    "event_id": "nc75417557",
+    "time_utc": "2026-08-13T15:30:04Z",
+    "latitude": 37.75517,
+    "longitude": -122.15017,
+    "depth_km": 5.55,
+    "magnitude": 3.84,
+    "magnitude_type": "mw",
+    "place": "3 km N of San Leandro, CA",
+    "country_name": "United States",
+    "country_code": "US",
+    "pager_alert": "green",
+    "as_of": "2026-12-09T06:54:41Z"
+  }
 }
