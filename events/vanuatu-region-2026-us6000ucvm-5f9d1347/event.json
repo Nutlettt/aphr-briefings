@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "slug": "vanuatu-region-2026-us6000ucvm-5f9d1347",
+  "title": "Vanuatu region",
+  "event_type": "Earthquake",
+  "event_date": "2026-11-23",
+  "tag": "Snapshot briefing",
+  "meta": "2026-11-23 · 4 sources · 4/7 facts cited",
+  "description": "Automated APHR products for Vanuatu region.",
+  "products": [
+    {
+      "slug": "snapshot-20261129-200000z",
+      "title": "Snapshot briefing · Nov 29, 2026 20:00 UTC",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-11-29T20:07:50.297851Z",
+      "counts": {
+        "facts_cited": 4,
+        "facts_total": 7,
+        "sources": 4
+      },
+      "summary": "Website-ready APHR snapshot briefing with 4 sources and 4/7 cited facts.",
+      "manifest_path": "products/snapshot-20261129-200000z/manifest.json",
+      "snapshot_time": "2026-11-29T20:00:00Z"
+    }
+  ],
+  "latest_product_slug": "snapshot-20261129-200000z",
+  "origin": {
+    "source": "usgs",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ucvm",
+    "event_id": "us6000ucvm",
+    "time_utc": "2026-11-23T02:40:58Z",
+    "latitude": -13.6656,
+    "longitude": 172.2494,
+    "depth_km": 598.0,
+    "magnitude": 6.5,
+    "magnitude_type": "mww",
+    "place": "Vanuatu region",
+    "country_name": "Vanuatu",
+    "country_code": "VU",
+    "pager_alert": "green",
+    "as_of": "2026-12-09T06:54:41Z"
+  }
+}

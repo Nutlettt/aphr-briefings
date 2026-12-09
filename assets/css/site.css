@@ -453,6 +453,48 @@ textarea {
   line-height: 1.55;
 }
 
+.map-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--space-2);
+  padding: 7px 14px 7px 11px;
+  border: 1px solid var(--accent-border-muted);
+  border-radius: 999px;
+  background: var(--accent-bg-subtle);
+  color: var(--teal);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.map-entry:hover {
+  border-color: var(--accent-border-emphasis);
+  background: var(--accent-bg-muted);
+  color: var(--teal-hover);
+}
+
+.map-entry:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.map-entry svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+.map-entry span {
+  transition: transform 0.15s;
+}
+
+.map-entry:hover span {
+  transform: translateX(3px);
+}
+
 .top-link {
   display: inline-flex;
   align-items: center;

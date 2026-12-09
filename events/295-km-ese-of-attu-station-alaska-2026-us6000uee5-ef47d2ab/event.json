@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "slug": "295-km-ese-of-attu-station-alaska-2026-us6000uee5-ef47d2ab",
+  "title": "295 km ESE of Attu Station, Alaska",
+  "event_type": "Earthquake",
+  "event_date": "2026-11-29",
+  "tag": "Snapshot briefing",
+  "meta": "2026-11-29 · 10 sources · 12/30 facts cited",
+  "description": "Automated APHR products for 295 km ESE of Attu Station, Alaska.",
+  "products": [
+    {
+      "slug": "snapshot-20261130-080000z",
+      "title": "Snapshot briefing · Nov 30, 2026 08:00 UTC",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-11-30T08:12:56.900727Z",
+      "counts": {
+        "facts_cited": 12,
+        "facts_total": 30,
+        "sources": 10
+      },
+      "summary": "Website-ready APHR snapshot briefing with 10 sources and 12/30 cited facts.",
+      "manifest_path": "products/snapshot-20261130-080000z/manifest.json",
+      "snapshot_time": "2026-11-30T08:00:00Z"
+    },
+    {
+      "slug": "snapshot-20261201-000000z",
+      "title": "Snapshot briefing · Dec 1, 2026",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-12-01T00:10:41.853476Z",
+      "counts": {
+        "facts_cited": 16,
+        "facts_total": 42,
+        "sources": 13
+      },
+      "summary": "Website-ready APHR snapshot briefing with 13 sources and 16/42 cited facts.",
+      "manifest_path": "products/snapshot-20261201-000000z/manifest.json",
+      "snapshot_time": "2026-12-01T00:00:00Z"
+    },
+    {
+      "slug": "snapshot-20261202-000000z",
+      "title": "Snapshot briefing · Dec 2, 2026",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-12-02T00:11:29.061131Z",
+      "counts": {
+        "facts_cited": 10,
+        "facts_total": 48,
+        "sources": 9
+      },
+      "summary": "Website-ready APHR snapshot briefing with 9 sources and 10/48 cited facts.",
+      "manifest_path": "products/snapshot-20261202-000000z/manifest.json",
+      "snapshot_time": "2026-12-02T00:00:00Z"
+    },
+    {
+      "slug": "snapshot-20261203-000000z",
+      "title": "Snapshot briefing · Dec 3, 2026",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-12-03T00:09:46.958461Z",
+      "counts": {
+        "facts_cited": 12,
+        "facts_total": 48,
+        "sources": 10
+      },
+      "summary": "Website-ready APHR snapshot briefing with 10 sources and 12/48 cited facts.",
+      "manifest_path": "products/snapshot-20261203-000000z/manifest.json",
+      "snapshot_time": "2026-12-03T00:00:00Z"
+    },
+    {
+      "slug": "snapshot-20261204-000000z",
+      "title": "Snapshot briefing · Dec 4, 2026",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-12-04T00:10:50.664377Z",
+      "counts": {
+        "facts_cited": 6,
+        "facts_total": 48,
+        "sources": 6
+      },
+      "summary": "Website-ready APHR snapshot briefing with 6 sources and 6/48 cited facts.",
+      "manifest_path": "products/snapshot-20261204-000000z/manifest.json",
+      "snapshot_time": "2026-12-04T00:00:00Z"
+    },
+    {
+      "slug": "snapshot-20261205-000000z",
+      "title": "Snapshot briefing · Dec 5, 2026",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-12-05T00:10:26.034292Z",
+      "counts": {
+        "facts_cited": 8,
+        "facts_total": 59,
+        "sources": 7
+      },
+      "summary": "Website-ready APHR snapshot briefing with 7 sources and 8/59 cited facts.",
+      "manifest_path": "products/snapshot-20261205-000000z/manifest.json",
+      "snapshot_time": "2026-12-05T00:00:00Z"
+    },
+    {
+      "slug": "snapshot-20261206-000000z",
+      "title": "Snapshot briefing · Dec 6, 2026",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-12-06T00:05:56.622285Z",
+      "counts": {
+        "facts_cited": 10,
+        "facts_total": 61,
+        "sources": 9
+      },
+      "summary": "Website-ready APHR snapshot briefing with 9 sources and 10/61 cited facts.",
+      "manifest_path": "products/snapshot-20261206-000000z/manifest.json",
+      "snapshot_time": "2026-12-06T00:00:00Z"
+    },
+    {
+      "slug": "snapshot-20261207-000000z",
+      "title": "Snapshot briefing · Dec 7, 2026",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-12-07T00:12:41.579846Z",
+      "counts": {
+        "facts_cited": 14,
+        "facts_total": 69,
+        "sources": 13
+      },
+      "summary": "Website-ready APHR snapshot briefing with 13 sources and 14/69 cited facts.",
+      "manifest_path": "products/snapshot-20261207-000000z/manifest.json",
+      "snapshot_time": "2026-12-07T00:00:00Z"
+    }
+  ],
+  "latest_product_slug": "snapshot-20261207-000000z",
+  "origin": {
+    "source": "usgs",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee5",
+    "event_id": "us6000uee5",
+    "time_utc": "2026-11-30T03:07:41Z",
+    "latitude": 51.7693,
+    "longitude": 177.1494,
+    "depth_km": 10.0,
+    "magnitude": 7.4,
+    "magnitude_type": "mww",
+    "place": "295 km ESE of Attu Station, Alaska",
+    "country_name": "United States",
+    "country_code": "US",
+    "pager_alert": "green",
+    "as_of": "2026-12-09T06:54:41Z"
+  }
+}

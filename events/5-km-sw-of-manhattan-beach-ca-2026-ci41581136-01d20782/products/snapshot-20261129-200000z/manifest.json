@@ -1,0 +1,62 @@
+{
+  "event_title": "5 km SW of Manhattan Beach, CA",
+  "schema_version": "1.0",
+  "counts": {
+    "facts_cited": 25,
+    "facts_total": 146,
+    "sources": 18
+  },
+  "generated_at": "2026-11-29T20:05:49.490599Z",
+  "bundle_type": "aphr_web_product",
+  "sections": [
+    {
+      "id": "introduction",
+      "title": "Introduction"
+    },
+    {
+      "id": "building",
+      "title": "Building Damage"
+    },
+    {
+      "id": "infrastructure",
+      "title": "Infrastructure Impact"
+    },
+    {
+      "id": "resilience",
+      "title": "Resilience and Recovery"
+    },
+    {
+      "id": "references",
+      "title": "References"
+    }
+  ],
+  "content_path": "content.html",
+  "title": "5 km SW of Manhattan Beach, CA",
+  "product_type": "snapshot_briefing",
+  "assets": {
+    "intensity_image": "assets/intensity.jpg",
+    "pager_images": [
+      "assets/pager_1.png",
+      "assets/pager_2.png"
+    ]
+  },
+  "event_date": "2026-11-28",
+  "evidence": {
+    "package_id": "pkg_487c4aef979a29804732ce42d6ee0334fe798678341d3c48af9f873632e5c8d7",
+    "schema_version": "1.0",
+    "event_context_hash": "b5707a9d3ece1f1092ce9184c917934b0a5c3891d6f18b6b2dff9dced875d9ee"
+  },
+  "event": {
+    "event_id": "ci41581136",
+    "event_context_hash": "b5707a9d3ece1f1092ce9184c917934b0a5c3891d6f18b6b2dff9dced875d9ee"
+  },
+  "snapshot": {
+    "event_id": "ci41581136",
+    "run_id": "ci41581136__20261129T200000Z",
+    "snapshot_id": "ci41581136__20261129T200000Z",
+    "snapshot_time": "2026-11-29T20:00:00Z",
+    "status": "completed"
+  },
+  "event_slug": "5-km-sw-of-manhattan-beach-ca-2026-ci41581136-01d20782",
+  "product_slug": "snapshot-20261129-200000z"
+}

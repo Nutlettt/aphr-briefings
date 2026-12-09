@@ -26,6 +26,8 @@ Do not duplicate that changing state in this repository.
 | `events/<event-slug>/event.json` | Publisher-owned metadata | Let `tools/publish_product.py` add or update product entries. |
 | `events/<event-slug>/products/<product-slug>/{content.html,manifest.json,assets/}` | Imported product bundle | Treat a published product slug as immutable. Publish a new slug for a new result. |
 | Root, event, and product `index.html` pages | Generated | Change their template, metadata, or shared asset, then run `tools/build_site.py`. |
+| `map/index.html` and `data/events.geojson` | Generated | The event map page and its data. Change `templates/map.html`, `assets/css/map.css`, `assets/js/map.js`, or event metadata, then run `tools/build_site.py`. |
+| `assets/vendor/maplibre-gl/` | Vendored third-party library | Replace the files together from one MapLibre GL JS release; see [Event map](#event-map). |
 
 Do not edit generated pages or imported bundle contents to make a presentation
 change. A correction to a product already present on a shared branch must use a
@@ -127,6 +129,89 @@ created from the latest configured remote branch. The worktree is an internal
 publication detail: it keeps publication changes isolated from a developer's
 regular checkout and is removed after the operation.
 
+## Event map
+
+`map/` is an interactive world map of every event on the site. Each event is a
+point colored by its USGS PAGER alert level and sized by magnitude. Visitors
+can filter by time, magnitude, alert level, and region; selecting an event
+opens a card that links to the event page. The build regenerates the map with
+the rest of the site, so a new publication appears on it without further work.
+
+### Where the data comes from
+
+The map reads `data/events.geojson`, which `tools/build_site.py` writes from
+each event's `origin` object in `event.json`:
+
+```json
+"origin": {
+  "source": "usgs",
+  "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u18k",
+  "event_id": "us6000u18k",
+  "time_utc": "2026-10-09T17:56:05Z",
+  "latitude": 7.6069,
+  "longitude": -80.7566,
+  "depth_km": 10.0,
+  "magnitude": 7.7,
+  "magnitude_type": "mww",
+  "place": "10 km WSW of Pitaloza Arriba, Panama",
+  "country_name": "Panama",
+  "country_code": "PA",
+  "pager_alert": "orange",
+  "as_of": "2026-10-15T16:00:00Z"
+}
+```
+
+Only the coordinates are required. `tools/publish_product.py` records the
+origin from a bundle manifest's `event.origin`, which `aphr-ops` adds from the
+run's frozen inputs. The latest snapshot's values win, so a revised magnitude
+or alert level reaches the map with the next snapshot; `as_of` is that
+snapshot's time. A country recorded earlier is kept when a later bundle has
+none. `tools/event_origin.py` validates the object and assigns the map region
+from the country, or from the coordinates when no country is resolved.
+
+An event without an origin stays in the list beside the map but has no point.
+Record or correct one from the USGS catalog with:
+
+```bash
+python tools/set_event_origin.py \
+  --event-slug EVENT_SLUG \
+  --usgs-id USGS_EVENT_ID \
+  --country-code US --country-name 'United States' \
+  --build
+```
+
+This changes only that event's `origin`. It reads the current USGS values, so
+the alert level it records is the one in effect when the command runs.
+
+### Presentation and dependencies
+
+The page has no build step. `assets/js/map.js` is an ES module that imports
+the vendored MapLibre GL JS release in `assets/vendor/maplibre-gl/` (BSD
+3-Clause; its license file is kept beside it). To upgrade, replace
+`maplibre-gl.mjs`, `maplibre-gl-worker.mjs`, `maplibre-gl.css`, and
+`LICENSE.txt` from the same npm release, then recheck the page.
+
+The basemap is drawn from [OpenFreeMap](https://openfreemap.org/) vector tiles
+and fonts, a free public service that needs no account or key. The map style
+itself is defined in `map.js`; `TILE_HOST` there is the only reference to the
+service. If it becomes unavailable, point `TILE_HOST` at another host of
+OpenMapTiles-schema tiles and matching Noto Sans glyphs. The required
+OpenStreetMap attribution is shown on the map and in exported images.
+
+The page follows the visitor's system light or dark appearance until they
+choose one with the toolbar button. Interface colors, including the PAGER
+alert colors, are the CSS variables at the top of `assets/css/map.css`; the
+basemap colors for each appearance are the `BASEMAP` table in `map.js`.
+
+After changing `map.css`, `map.js`, or the vendored library, update
+`MAP_ASSET_VERSION` in `tools/build_site.py` so browsers load the new files.
+Preview through a local web server as described above; module scripts do not
+run from `file://` paths.
+
+The download button on the map saves a PNG of the current view with a title,
+legend, and attribution. It is meant for pages that cannot embed the map and
+link to it with a static image instead.
+
 ## Publication branches
 
 The usual frontend checkout has two remotes with deliberately different roles:
@@ -167,7 +252,8 @@ git diff
 ```
 
 The build should change only the source, metadata, product, and generated-page
-paths expected for the task. Verify the affected pages locally before opening a
+paths expected for the task. A change to any event also regenerates
+`map/index.html` and `data/events.geojson`. Verify the affected pages locally before opening a
 pull request. Never force-push a publication branch.
 
 ## Acknowledgments

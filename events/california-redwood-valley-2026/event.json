@@ -23,5 +23,21 @@
       "manifest_path": "products/snapshot-20260624/manifest.json"
     }
   ],
-  "latest_product_slug": "snapshot-20260624"
+  "latest_product_slug": "snapshot-20260624",
+  "origin": {
+    "source": "usgs",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75382936",
+    "event_id": "nc75382936",
+    "time_utc": "2026-06-24T15:10:40Z",
+    "latitude": 39.36233,
+    "longitude": -123.22883,
+    "depth_km": 8.85,
+    "magnitude": 5.59,
+    "magnitude_type": "mw",
+    "place": "11 km N of Redwood Valley, CA",
+    "country_name": "United States",
+    "country_code": "US",
+    "pager_alert": "yellow",
+    "as_of": "2026-12-09T06:54:41Z"
+  }
 }

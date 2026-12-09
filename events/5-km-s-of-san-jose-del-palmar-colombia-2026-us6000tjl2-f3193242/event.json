@@ -23,5 +23,21 @@
       "snapshot_time": "2026-08-17T05:00:00Z"
     }
   ],
-  "latest_product_slug": "snapshot-20260817-050000z-curated-v1"
+  "latest_product_slug": "snapshot-20260817-050000z-curated-v1",
+  "origin": {
+    "source": "usgs",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tjl2",
+    "event_id": "us6000tjl2",
+    "time_utc": "2026-08-10T12:34:28Z",
+    "latitude": 4.8601,
+    "longitude": -76.2558,
+    "depth_km": 116.13,
+    "magnitude": 7.4,
+    "magnitude_type": "mww",
+    "place": "4 km SSW of San José del Palmar, Colombia",
+    "country_name": "Colombia",
+    "country_code": "CO",
+    "pager_alert": "red",
+    "as_of": "2026-12-09T06:54:41Z"
+  }
 }

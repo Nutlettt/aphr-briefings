@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "slug": "62-km-nnw-of-yelizovo-russia-2026-us6000ue3p-1ee73712",
+  "title": "62 km NNW of Yelizovo, Russia",
+  "event_type": "Earthquake",
+  "event_date": "2026-11-29",
+  "tag": "Snapshot briefing",
+  "meta": "2026-11-29 · 9 sources · 11/26 facts cited",
+  "description": "Automated APHR products for 62 km NNW of Yelizovo, Russia.",
+  "products": [
+    {
+      "slug": "snapshot-20261129-200000z",
+      "title": "Snapshot briefing · Nov 29, 2026 20:00 UTC",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-11-29T20:29:24.378350Z",
+      "counts": {
+        "facts_cited": 11,
+        "facts_total": 26,
+        "sources": 9
+      },
+      "summary": "Website-ready APHR snapshot briefing with 9 sources and 11/26 cited facts.",
+      "manifest_path": "products/snapshot-20261129-200000z/manifest.json",
+      "snapshot_time": "2026-11-29T20:00:00Z"
+    },
+    {
+      "slug": "snapshot-20261130-080000z",
+      "title": "Snapshot briefing · Nov 30, 2026 08:00 UTC",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-11-30T08:09:14.753031Z",
+      "counts": {
+        "facts_cited": 13,
+        "facts_total": 34,
+        "sources": 10
+      },
+      "summary": "Website-ready APHR snapshot briefing with 10 sources and 13/34 cited facts.",
+      "manifest_path": "products/snapshot-20261130-080000z/manifest.json",
+      "snapshot_time": "2026-11-30T08:00:00Z"
+    },
+    {
+      "slug": "snapshot-20261201-000000z",
+      "title": "Snapshot briefing · Dec 1, 2026",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-12-01T00:04:58.254539Z",
+      "counts": {
+        "facts_cited": 15,
+        "facts_total": 40,
+        "sources": 14
+      },
+      "summary": "Website-ready APHR snapshot briefing with 14 sources and 15/40 cited facts.",
+      "manifest_path": "products/snapshot-20261201-000000z/manifest.json",
+      "snapshot_time": "2026-12-01T00:00:00Z"
+    },
+    {
+      "slug": "snapshot-20261202-000000z",
+      "title": "Snapshot briefing · Dec 2, 2026",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-12-02T00:04:48.810964Z",
+      "counts": {
+        "facts_cited": 11,
+        "facts_total": 35,
+        "sources": 11
+      },
+      "summary": "Website-ready APHR snapshot briefing with 11 sources and 11/35 cited facts.",
+      "manifest_path": "products/snapshot-20261202-000000z/manifest.json",
+      "snapshot_time": "2026-12-02T00:00:00Z"
+    },
+    {
+      "slug": "snapshot-20261203-000000z",
+      "title": "Snapshot briefing · Dec 3, 2026",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-12-03T00:04:35.273213Z",
+      "counts": {
+        "facts_cited": 13,
+        "facts_total": 36,
+        "sources": 9
+      },
+      "summary": "Website-ready APHR snapshot briefing with 9 sources and 13/36 cited facts.",
+      "manifest_path": "products/snapshot-20261203-000000z/manifest.json",
+      "snapshot_time": "2026-12-03T00:00:00Z"
+    },
+    {
+      "slug": "snapshot-20261204-000000z",
+      "title": "Snapshot briefing · Dec 4, 2026",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-12-04T00:04:49.976357Z",
+      "counts": {
+        "facts_cited": 24,
+        "facts_total": 41,
+        "sources": 20
+      },
+      "summary": "Website-ready APHR snapshot briefing with 20 sources and 24/41 cited facts.",
+      "manifest_path": "products/snapshot-20261204-000000z/manifest.json",
+      "snapshot_time": "2026-12-04T00:00:00Z"
+    },
+    {
+      "slug": "snapshot-20261205-000000z",
+      "title": "Snapshot briefing · Dec 5, 2026",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-12-05T00:04:39.020681Z",
+      "counts": {
+        "facts_cited": 23,
+        "facts_total": 40,
+        "sources": 19
+      },
+      "summary": "Website-ready APHR snapshot briefing with 19 sources and 23/40 cited facts.",
+      "manifest_path": "products/snapshot-20261205-000000z/manifest.json",
+      "snapshot_time": "2026-12-05T00:00:00Z"
+    }
+  ],
+  "latest_product_slug": "snapshot-20261205-000000z",
+  "origin": {
+    "source": "usgs",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue3p",
+    "event_id": "us6000ue3p",
+    "time_utc": "2026-11-28T13:15:07Z",
+    "latitude": 53.7048,
+    "longitude": 157.9928,
+    "depth_km": 191.0,
+    "magnitude": 6.7,
+    "magnitude_type": "mww",
+    "place": "62 km NNW of Yelizovo, Russia",
+    "country_name": "Russia",
+    "country_code": "RU",
+    "pager_alert": "green",
+    "as_of": "2026-12-09T06:54:41Z"
+  }
+}

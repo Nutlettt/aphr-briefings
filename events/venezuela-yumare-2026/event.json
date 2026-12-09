@@ -24,5 +24,21 @@
       "snapshot_time": "2026-06-25T22:12:46Z"
     }
   ],
-  "latest_product_slug": "snapshot-20260625"
+  "latest_product_slug": "snapshot-20260625",
+  "origin": {
+    "source": "usgs",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000t7zp",
+    "event_id": "us6000t7zp",
+    "time_utc": "2026-06-24T22:05:04Z",
+    "latitude": 10.5955,
+    "longitude": -67.2205,
+    "depth_km": 10.0,
+    "magnitude": 7.5,
+    "magnitude_type": "mww",
+    "place": "20 km W of Catia La Mar, Venezuela",
+    "country_name": "Venezuela",
+    "country_code": "VE",
+    "pager_alert": "red",
+    "as_of": "2026-12-09T06:54:41Z"
+  }
 }

@@ -1,0 +1,62 @@
+{
+  "title": "295 km ESE of Attu Station, Alaska",
+  "event_date": "2026-11-29",
+  "bundle_type": "aphr_web_product",
+  "schema_version": "1.0",
+  "counts": {
+    "facts_cited": 12,
+    "facts_total": 30,
+    "sources": 10
+  },
+  "generated_at": "2026-11-30T08:12:56.900727Z",
+  "product_type": "snapshot_briefing",
+  "content_path": "content.html",
+  "assets": {
+    "intensity_image": "assets/intensity.jpg",
+    "pager_images": [
+      "assets/pager_1.png",
+      "assets/pager_2.png"
+    ]
+  },
+  "event_title": "295 km ESE of Attu Station, Alaska",
+  "sections": [
+    {
+      "id": "introduction",
+      "title": "Introduction"
+    },
+    {
+      "id": "building",
+      "title": "Building Damage"
+    },
+    {
+      "id": "infrastructure",
+      "title": "Infrastructure Impact"
+    },
+    {
+      "id": "resilience",
+      "title": "Resilience and Recovery"
+    },
+    {
+      "id": "references",
+      "title": "References"
+    }
+  ],
+  "evidence": {
+    "package_id": "pkg_f8f2b7208cfec7069f4b60bc022f4d7e2be3700fe692e3e3f6b61f47882ab0e7",
+    "schema_version": "1.0",
+    "event_context_hash": "c1403730f6975599fc7479e0a2ebd6f5549c78c475e026d7e2646be9f8e98666"
+  },
+  "event": {
+    "event_id": "us6000uee5",
+    "event_context_hash": "c1403730f6975599fc7479e0a2ebd6f5549c78c475e026d7e2646be9f8e98666"
+  },
+  "snapshot": {
+    "event_id": "us6000uee5",
+    "run_id": "us6000uee5__20261130T080000Z",
+    "snapshot_id": "us6000uee5__20261130T080000Z",
+    "snapshot_time": "2026-11-30T08:00:00Z",
+    "status": "completed"
+  },
+  "event_slug": "295-km-ese-of-attu-station-alaska-2026-us6000uee5-ef47d2ab",
+  "product_slug": "snapshot-20261130-080000z"
+}

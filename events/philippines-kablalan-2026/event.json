@@ -195,5 +195,21 @@
       "featured": true
     }
   ],
-  "latest_product_slug": "snapshot-s24-20260619-2100pht"
+  "latest_product_slug": "snapshot-s24-20260619-2100pht",
+  "origin": {
+    "source": "usgs",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000srb1",
+    "event_id": "us7000srb1",
+    "time_utc": "2026-06-07T23:37:41Z",
+    "latitude": 5.5994,
+    "longitude": 125.056,
+    "depth_km": 56.99,
+    "magnitude": 7.8,
+    "magnitude_type": "mww",
+    "place": "25 km SW of Kablalan, Philippines",
+    "country_name": "Philippines",
+    "country_code": "PH",
+    "pager_alert": "orange",
+    "as_of": "2026-12-09T06:54:41Z"
+  }
 }

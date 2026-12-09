@@ -1,0 +1,511 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "4-km-ese-of-nueva-palestina-mexico-2026-us6000uei4-cbb56aca",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -93.598,
+     16.475
+    ]
+   },
+   "properties": {
+    "slug": "4-km-ese-of-nueva-palestina-mexico-2026-us6000uei4-cbb56aca",
+    "title": "4 km ESE of Nueva Palestina, Mexico",
+    "href": "events/4-km-ese-of-nueva-palestina-mexico-2026-us6000uei4-cbb56aca/",
+    "event_type": "Earthquake",
+    "event_date": "2026-11-30",
+    "time_utc": "2026-11-30T13:36:01Z",
+    "magnitude": 6.8,
+    "magnitude_type": "mww",
+    "depth_km": 138.61,
+    "place": "4 km ESE of Nueva Palestina, Mexico",
+    "country": "Mexico",
+    "region": "Mexico, Central America & Caribbean",
+    "pager_alert": "green",
+    "pager_as_of": "2026-12-09T06:54:41Z",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uei4",
+    "snapshots": 7,
+    "latest_snapshot": "2026-12-07T00:00:00+00:00",
+    "temporal_analysis": false,
+    "expert_reviewed": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "295-km-ese-of-attu-station-alaska-2026-us6000uee5-ef47d2ab",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     177.1494,
+     51.7693
+    ]
+   },
+   "properties": {
+    "slug": "295-km-ese-of-attu-station-alaska-2026-us6000uee5-ef47d2ab",
+    "title": "295 km ESE of Attu Station, Alaska",
+    "href": "events/295-km-ese-of-attu-station-alaska-2026-us6000uee5-ef47d2ab/",
+    "event_type": "Earthquake",
+    "event_date": "2026-11-29",
+    "time_utc": "2026-11-30T03:07:41Z",
+    "magnitude": 7.4,
+    "magnitude_type": "mww",
+    "depth_km": 10.0,
+    "place": "295 km ESE of Attu Station, Alaska",
+    "country": "United States",
+    "region": "North America",
+    "pager_alert": "green",
+    "pager_as_of": "2026-12-09T06:54:41Z",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uee5",
+    "snapshots": 8,
+    "latest_snapshot": "2026-12-07T00:00:00+00:00",
+    "temporal_analysis": false,
+    "expert_reviewed": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "5-km-sw-of-manhattan-beach-ca-2026-ci41581136-01d20782",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.45983,
+     33.85717
+    ]
+   },
+   "properties": {
+    "slug": "5-km-sw-of-manhattan-beach-ca-2026-ci41581136-01d20782",
+    "title": "5 km SW of Manhattan Beach, CA",
+    "href": "events/5-km-sw-of-manhattan-beach-ca-2026-ci41581136-01d20782/",
+    "event_type": "Earthquake",
+    "event_date": "2026-11-28",
+    "time_utc": "2026-11-28T17:30:29Z",
+    "magnitude": 5.01,
+    "magnitude_type": "mw",
+    "depth_km": 12.82,
+    "place": "5 km SW of Manhattan Beach, CA",
+    "country": "United States",
+    "region": "North America",
+    "pager_alert": "green",
+    "pager_as_of": "2026-12-09T06:54:41Z",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136",
+    "snapshots": 4,
+    "latest_snapshot": "2026-11-30T08:00:00+00:00",
+    "temporal_analysis": false,
+    "expert_reviewed": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "62-km-nnw-of-yelizovo-russia-2026-us6000ue3p-1ee73712",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     157.9928,
+     53.7048
+    ]
+   },
+   "properties": {
+    "slug": "62-km-nnw-of-yelizovo-russia-2026-us6000ue3p-1ee73712",
+    "title": "62 km NNW of Yelizovo, Russia",
+    "href": "events/62-km-nnw-of-yelizovo-russia-2026-us6000ue3p-1ee73712/",
+    "event_type": "Earthquake",
+    "event_date": "2026-11-29",
+    "time_utc": "2026-11-28T13:15:07Z",
+    "magnitude": 6.7,
+    "magnitude_type": "mww",
+    "depth_km": 191.0,
+    "place": "62 km NNW of Yelizovo, Russia",
+    "country": "Russia",
+    "region": "East Asia",
+    "pager_alert": "green",
+    "pager_as_of": "2026-12-09T06:54:41Z",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue3p",
+    "snapshots": 7,
+    "latest_snapshot": "2026-12-05T00:00:00+00:00",
+    "temporal_analysis": false,
+    "expert_reviewed": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "vanuatu-region-2026-us6000ucvm-5f9d1347",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     172.2494,
+     -13.6656
+    ]
+   },
+   "properties": {
+    "slug": "vanuatu-region-2026-us6000ucvm-5f9d1347",
+    "title": "Vanuatu region",
+    "href": "events/vanuatu-region-2026-us6000ucvm-5f9d1347/",
+    "event_type": "Earthquake",
+    "event_date": "2026-11-23",
+    "time_utc": "2026-11-23T02:40:58Z",
+    "magnitude": 6.5,
+    "magnitude_type": "mww",
+    "depth_km": 598.0,
+    "place": "Vanuatu region",
+    "country": "Vanuatu",
+    "region": "Oceania & Pacific",
+    "pager_alert": "green",
+    "pager_as_of": "2026-12-09T06:54:41Z",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ucvm",
+    "snapshots": 1,
+    "latest_snapshot": "2026-11-29T20:00:00+00:00",
+    "temporal_analysis": false,
+    "expert_reviewed": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "7-km-ene-of-carhuamayo-peru-2026-us6000ucfm-0823346c",
+   "geometry": null,
+   "properties": {
+    "slug": "7-km-ene-of-carhuamayo-peru-2026-us6000ucfm-0823346c",
+    "title": "7 km ENE of Carhuamayo, Peru",
+    "href": "events/7-km-ene-of-carhuamayo-peru-2026-us6000ucfm-0823346c/",
+    "event_type": "Earthquake",
+    "event_date": "2026-11-20",
+    "time_utc": null,
+    "magnitude": null,
+    "magnitude_type": null,
+    "depth_km": null,
+    "place": null,
+    "country": null,
+    "region": null,
+    "pager_alert": null,
+    "pager_as_of": null,
+    "source_url": null,
+    "snapshots": 1,
+    "latest_snapshot": "2026-11-24T00:00:00+00:00",
+    "temporal_analysis": false,
+    "expert_reviewed": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "12-km-wsw-of-pitaloza-arriba-panama-2026-us6000u18k-86add24a",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.7566,
+     7.6069
+    ]
+   },
+   "properties": {
+    "slug": "12-km-wsw-of-pitaloza-arriba-panama-2026-us6000u18k-86add24a",
+    "title": "12 km WSW of Pitaloza Arriba, Panama",
+    "href": "events/12-km-wsw-of-pitaloza-arriba-panama-2026-us6000u18k-86add24a/",
+    "event_type": "Earthquake",
+    "event_date": "2026-10-09",
+    "time_utc": "2026-10-09T17:56:05Z",
+    "magnitude": 7.7,
+    "magnitude_type": "mww",
+    "depth_km": 10.0,
+    "place": "10 km WSW of Pitaloza Arriba, Panama",
+    "country": "Panama",
+    "region": "Mexico, Central America & Caribbean",
+    "pager_alert": "orange",
+    "pager_as_of": "2026-12-09T06:54:41Z",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u18k",
+    "snapshots": 3,
+    "latest_snapshot": "2026-10-15T16:00:00+00:00",
+    "temporal_analysis": false,
+    "expert_reviewed": true
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "68-km-nnw-of-ende-indonesia-2026-us6000tkt2-382efeea",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.3446,
+     -8.3358
+    ]
+   },
+   "properties": {
+    "slug": "68-km-nnw-of-ende-indonesia-2026-us6000tkt2-382efeea",
+    "title": "2026 Ende–Flores, Indonesia",
+    "href": "events/68-km-nnw-of-ende-indonesia-2026-us6000tkt2-382efeea/",
+    "event_type": "Earthquake",
+    "event_date": "2026-08-15",
+    "time_utc": "2026-08-14T21:58:21Z",
+    "magnitude": 7.8,
+    "magnitude_type": "mww",
+    "depth_km": 10.0,
+    "place": "66 km NNW of Ende, Indonesia",
+    "country": "Indonesia",
+    "region": "South & Southeast Asia",
+    "pager_alert": "orange",
+    "pager_as_of": "2026-12-09T06:54:41Z",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tkt2",
+    "snapshots": 1,
+    "latest_snapshot": "2026-08-17T05:00:00+00:00",
+    "temporal_analysis": false,
+    "expert_reviewed": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "3-km-n-of-san-leandro-ca-2026-nc75417557-89163e5e",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.15017,
+     37.75517
+    ]
+   },
+   "properties": {
+    "slug": "3-km-n-of-san-leandro-ca-2026-nc75417557-89163e5e",
+    "title": "2026 San Leandro, California",
+    "href": "events/3-km-n-of-san-leandro-ca-2026-nc75417557-89163e5e/",
+    "event_type": "Earthquake",
+    "event_date": "2026-08-13",
+    "time_utc": "2026-08-13T15:30:04Z",
+    "magnitude": 3.84,
+    "magnitude_type": "mw",
+    "depth_km": 5.55,
+    "place": "3 km N of San Leandro, CA",
+    "country": "United States",
+    "region": "North America",
+    "pager_alert": "green",
+    "pager_as_of": "2026-12-09T06:54:41Z",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75417557",
+    "snapshots": 1,
+    "latest_snapshot": "2026-08-17T05:00:00+00:00",
+    "temporal_analysis": false,
+    "expert_reviewed": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "5-km-s-of-san-jose-del-palmar-colombia-2026-us6000tjl2-f3193242",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -76.2558,
+     4.8601
+    ]
+   },
+   "properties": {
+    "slug": "5-km-s-of-san-jose-del-palmar-colombia-2026-us6000tjl2-f3193242",
+    "title": "2026 San José del Palmar, Colombia",
+    "href": "events/5-km-s-of-san-jose-del-palmar-colombia-2026-us6000tjl2-f3193242/",
+    "event_type": "Earthquake",
+    "event_date": "2026-08-10",
+    "time_utc": "2026-08-10T12:34:28Z",
+    "magnitude": 7.4,
+    "magnitude_type": "mww",
+    "depth_km": 116.13,
+    "place": "4 km SSW of San José del Palmar, Colombia",
+    "country": "Colombia",
+    "region": "South America",
+    "pager_alert": "red",
+    "pager_as_of": "2026-12-09T06:54:41Z",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tjl2",
+    "snapshots": 1,
+    "latest_snapshot": "2026-08-17T05:00:00+00:00",
+    "temporal_analysis": false,
+    "expert_reviewed": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "39-km-nne-of-suez-egypt-2026-us6000thpb-868a18fb",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.6261,
+     30.3391
+    ]
+   },
+   "properties": {
+    "slug": "39-km-nne-of-suez-egypt-2026-us6000thpb-868a18fb",
+    "title": "2026 Suez, Egypt",
+    "href": "events/39-km-nne-of-suez-egypt-2026-us6000thpb-868a18fb/",
+    "event_type": "Earthquake",
+    "event_date": "2026-08-03",
+    "time_utc": "2026-08-03T00:00:33Z",
+    "magnitude": 5.0,
+    "magnitude_type": "mww",
+    "depth_km": 10.0,
+    "place": "41 km NNE of Suez, Egypt",
+    "country": "Egypt",
+    "region": "Africa",
+    "pager_alert": null,
+    "pager_as_of": "2026-12-09T06:54:41Z",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000thpb",
+    "snapshots": 1,
+    "latest_snapshot": "2026-08-17T05:00:00+00:00",
+    "temporal_analysis": false,
+    "expert_reviewed": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "japan-uto-kumamoto-2026",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     130.6601,
+     32.6177
+    ]
+   },
+   "properties": {
+    "slug": "japan-uto-kumamoto-2026",
+    "title": "2026 Uto–Kumamoto (Kyushu), Japan",
+    "href": "events/japan-uto-kumamoto-2026/",
+    "event_type": "Earthquake",
+    "event_date": "2026-07-28",
+    "time_utc": "2026-07-28T07:27:14Z",
+    "magnitude": 6.8,
+    "magnitude_type": "mww",
+    "depth_km": 8.0,
+    "place": "The 2026 Kumamoto Region, Japan Earthquake",
+    "country": "Japan",
+    "region": "East Asia",
+    "pager_alert": "red",
+    "pager_as_of": "2026-12-09T06:54:41Z",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tgb9",
+    "snapshots": 1,
+    "latest_snapshot": "2026-08-01T05:23:10+00:00",
+    "temporal_analysis": false,
+    "expert_reviewed": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "venezuela-yumare-2026",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -67.2205,
+     10.5955
+    ]
+   },
+   "properties": {
+    "slug": "venezuela-yumare-2026",
+    "title": "2026 Yumare, Venezuela",
+    "href": "events/venezuela-yumare-2026/",
+    "event_type": "Earthquake",
+    "event_date": "2026-06-24",
+    "time_utc": "2026-06-24T22:05:04Z",
+    "magnitude": 7.5,
+    "magnitude_type": "mww",
+    "depth_km": 10.0,
+    "place": "20 km W of Catia La Mar, Venezuela",
+    "country": "Venezuela",
+    "region": "South America",
+    "pager_alert": "red",
+    "pager_as_of": "2026-12-09T06:54:41Z",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000t7zp",
+    "snapshots": 1,
+    "latest_snapshot": "2026-06-25T22:12:46+00:00",
+    "temporal_analysis": false,
+    "expert_reviewed": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "california-redwood-valley-2026",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -123.22883,
+     39.36233
+    ]
+   },
+   "properties": {
+    "slug": "california-redwood-valley-2026",
+    "title": "2026 Redwood Valley, California",
+    "href": "events/california-redwood-valley-2026/",
+    "event_type": "Earthquake",
+    "event_date": "2026-06-24",
+    "time_utc": "2026-06-24T15:10:40Z",
+    "magnitude": 5.59,
+    "magnitude_type": "mw",
+    "depth_km": 8.85,
+    "place": "11 km N of Redwood Valley, CA",
+    "country": "United States",
+    "region": "North America",
+    "pager_alert": "yellow",
+    "pager_as_of": "2026-12-09T06:54:41Z",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75382936",
+    "snapshots": 1,
+    "latest_snapshot": "2026-06-25T05:14:11+00:00",
+    "temporal_analysis": false,
+    "expert_reviewed": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "philippines-kablalan-2026",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     125.056,
+     5.5994
+    ]
+   },
+   "properties": {
+    "slug": "philippines-kablalan-2026",
+    "title": "2026 Kablalan, Philippines",
+    "href": "events/philippines-kablalan-2026/",
+    "event_type": "Earthquake",
+    "event_date": "2026-06-08",
+    "time_utc": "2026-06-07T23:37:41Z",
+    "magnitude": 7.8,
+    "magnitude_type": "mww",
+    "depth_km": 56.99,
+    "place": "25 km SW of Kablalan, Philippines",
+    "country": "Philippines",
+    "region": "South & Southeast Asia",
+    "pager_alert": "orange",
+    "pager_as_of": "2026-12-09T06:54:41Z",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000srb1",
+    "snapshots": 12,
+    "latest_snapshot": "2026-06-19T13:00:00+00:00",
+    "temporal_analysis": true,
+    "expert_reviewed": false
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "japan-noto-peninsula-2024",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     137.271,
+     37.4874
+    ]
+   },
+   "properties": {
+    "slug": "japan-noto-peninsula-2024",
+    "title": "2024 Noto Peninsula, Japan",
+    "href": "events/japan-noto-peninsula-2024/",
+    "event_type": "Earthquake",
+    "event_date": "2024-01-01",
+    "time_utc": "2024-01-01T07:10:09Z",
+    "magnitude": 7.5,
+    "magnitude_type": "mww",
+    "depth_km": 10.0,
+    "place": "2024 Noto Peninsula, Japan Earthquake",
+    "country": "Japan",
+    "region": "East Asia",
+    "pager_alert": "red",
+    "pager_as_of": "2026-12-09T06:54:41Z",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000m0xl",
+    "snapshots": 1,
+    "latest_snapshot": "2026-06-13T18:03:37.307911",
+    "temporal_analysis": false,
+    "expert_reviewed": false
+   }
+  }
+ ]
+}

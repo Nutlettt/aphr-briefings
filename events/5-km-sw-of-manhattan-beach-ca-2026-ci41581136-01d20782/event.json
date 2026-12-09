@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "slug": "5-km-sw-of-manhattan-beach-ca-2026-ci41581136-01d20782",
+  "title": "5 km SW of Manhattan Beach, CA",
+  "event_type": "Earthquake",
+  "event_date": "2026-11-28",
+  "tag": "Snapshot briefing",
+  "meta": "2026-11-28 · 16 sources · 21/87 facts cited",
+  "description": "Automated APHR products for 5 km SW of Manhattan Beach, CA.",
+  "products": [
+    {
+      "slug": "snapshot-20261128-220000z",
+      "title": "Snapshot briefing · Nov 28, 2026 22:00 UTC",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-11-28T22:37:57.422416Z",
+      "counts": {
+        "facts_cited": 21,
+        "facts_total": 87,
+        "sources": 16
+      },
+      "summary": "Website-ready APHR snapshot briefing with 16 sources and 21/87 cited facts.",
+      "manifest_path": "products/snapshot-20261128-220000z/manifest.json",
+      "snapshot_time": "2026-11-28T22:00:00Z"
+    },
+    {
+      "slug": "snapshot-20261129-080000z",
+      "title": "Snapshot briefing · Nov 29, 2026 08:00 UTC",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-11-29T18:55:55.086650Z",
+      "counts": {
+        "facts_cited": 30,
+        "facts_total": 121,
+        "sources": 23
+      },
+      "summary": "Website-ready APHR snapshot briefing with 23 sources and 30/121 cited facts.",
+      "manifest_path": "products/snapshot-20261129-080000z/manifest.json",
+      "snapshot_time": "2026-11-29T08:00:00Z"
+    },
+    {
+      "slug": "snapshot-20261129-200000z",
+      "title": "Snapshot briefing · Nov 29, 2026 20:00 UTC",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-11-29T20:05:49.490599Z",
+      "counts": {
+        "facts_cited": 25,
+        "facts_total": 146,
+        "sources": 18
+      },
+      "summary": "Website-ready APHR snapshot briefing with 18 sources and 25/146 cited facts.",
+      "manifest_path": "products/snapshot-20261129-200000z/manifest.json",
+      "snapshot_time": "2026-11-29T20:00:00Z"
+    },
+    {
+      "slug": "snapshot-20261130-080000z",
+      "title": "Snapshot briefing · Nov 30, 2026 08:00 UTC",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-11-30T08:05:33.903183Z",
+      "counts": {
+        "facts_cited": 31,
+        "facts_total": 147,
+        "sources": 22
+      },
+      "summary": "Website-ready APHR snapshot briefing with 22 sources and 31/147 cited facts.",
+      "manifest_path": "products/snapshot-20261130-080000z/manifest.json",
+      "snapshot_time": "2026-11-30T08:00:00Z"
+    }
+  ],
+  "latest_product_slug": "snapshot-20261130-080000z",
+  "origin": {
+    "source": "usgs",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136",
+    "event_id": "ci41581136",
+    "time_utc": "2026-11-28T17:30:29Z",
+    "latitude": 33.85717,
+    "longitude": -118.45983,
+    "depth_km": 12.82,
+    "magnitude": 5.01,
+    "magnitude_type": "mw",
+    "place": "5 km SW of Manhattan Beach, CA",
+    "country_name": "United States",
+    "country_code": "US",
+    "pager_alert": "green",
+    "as_of": "2026-12-09T06:54:41Z"
+  }
+}
