@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 from build_site import build_site, reviewer_url
+from event_origin import normalize_origin
 
 ROOT = Path(__file__).resolve().parents[1]
 _SLUG_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
@@ -234,6 +235,22 @@ def _default_product_summary(manifest: Dict[str, Any]) -> str:
     return "Website-ready APHR product generated from a report bundle."
 
 
+def _manifest_origin(
+    manifest: Dict[str, Any], snapshot_time: str
+) -> Dict[str, Any] | None:
+    """Return the event origin a bundle reports, as of its snapshot time."""
+    event = manifest.get("event")
+    if not isinstance(event, dict) or not isinstance(event.get("origin"), dict):
+        return None
+    return normalize_origin(
+        {
+            **event["origin"],
+            "event_id": event.get("event_id"),
+            "as_of": snapshot_time or manifest.get("generated_at"),
+        }
+    )
+
+
 def _upsert_product(products: List[Dict[str, Any]], product: Dict[str, Any]) -> List[Dict[str, Any]]:
     return [item for item in products if item.get("slug") != product["slug"]] + [product]
 
@@ -377,8 +394,17 @@ def publish(args: argparse.Namespace) -> Path:
     product.update(review_metadata)
 
     event["products"] = _upsert_product(event.get("products", []), product)
-    if _should_set_latest_snapshot(event, product, args.set_latest):
+    is_latest = _should_set_latest_snapshot(event, product, args.set_latest)
+    if is_latest:
         event["latest_product_slug"] = args.product_slug
+    origin = _manifest_origin(manifest, snapshot_time)
+    if origin and (is_latest or "origin" not in event):
+        previous = event.get("origin")
+        if isinstance(previous, dict) and not origin["country_code"]:
+            # Keep a recorded country when a later bundle could not resolve one.
+            origin["country_code"] = previous.get("country_code")
+            origin["country_name"] = origin["country_name"] or previous.get("country_name")
+        event["origin"] = origin
     _write_json(event_json_path, event)
 
     if args.build:

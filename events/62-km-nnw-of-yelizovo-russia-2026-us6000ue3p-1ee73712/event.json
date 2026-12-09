@@ -107,5 +107,21 @@
       "snapshot_time": "2026-12-05T00:00:00Z"
     }
   ],
-  "latest_product_slug": "snapshot-20261205-000000z"
+  "latest_product_slug": "snapshot-20261205-000000z",
+  "origin": {
+    "source": "usgs",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue3p",
+    "event_id": "us6000ue3p",
+    "time_utc": "2026-11-28T13:15:07Z",
+    "latitude": 53.7048,
+    "longitude": 157.9928,
+    "depth_km": 191.0,
+    "magnitude": 6.7,
+    "magnitude_type": "mww",
+    "place": "62 km NNW of Yelizovo, Russia",
+    "country_name": "Russia",
+    "country_code": "RU",
+    "pager_alert": "green",
+    "as_of": "2026-12-09T06:54:41Z"
+  }
 }

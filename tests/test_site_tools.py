@@ -13,7 +13,9 @@ TOOLS = REPOSITORY_ROOT / "tools"
 sys.path.insert(0, str(TOOLS))
 
 import build_site  # noqa: E402
+import event_origin  # noqa: E402
 import publish_product  # noqa: E402
+import set_event_origin  # noqa: E402
 
 
 class BuildSiteTests(unittest.TestCase):
@@ -342,6 +344,215 @@ class PublishProductTests(unittest.TestCase):
             publish_product._copy_bundle(bundle, destination)
 
         self.assertEqual(sentinel.read_text(encoding="utf-8"), "original\n")
+
+
+ORIGIN = {
+    "source": "usgs",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u18k",
+    "time_utc": "2026-10-09T17:56:05Z",
+    "latitude": 7.6069,
+    "longitude": -80.7566,
+    "depth_km": 10.0,
+    "magnitude": 7.7,
+    "magnitude_type": "mww",
+    "place": "10 km WSW of Pitaloza Arriba, Panama",
+    "country_name": None,
+    "country_code": None,
+    "pager_alert": "orange",
+}
+
+
+class EventOriginTests(unittest.TestCase):
+    def test_normalize_keeps_known_fields_and_requires_coordinates(self) -> None:
+        origin = event_origin.normalize_origin(
+            {**ORIGIN, "country_code": "pa", "pager_alert": "ORANGE", "query_plan": "private"}
+        )
+        self.assertEqual(origin["country_code"], "PA")
+        self.assertEqual(origin["pager_alert"], "orange")
+        self.assertEqual(origin["time_utc"], "2026-10-09T17:56:05Z")
+        self.assertNotIn("query_plan", origin)
+        self.assertIsNone(origin["as_of"])
+
+        for bad in (
+            None,
+            "text",
+            {**ORIGIN, "latitude": 91},
+            {**ORIGIN, "longitude": True},
+            {**ORIGIN, "latitude": float("nan")},
+            {key: value for key, value in ORIGIN.items() if key != "longitude"},
+        ):
+            self.assertIsNone(event_origin.normalize_origin(bad))
+
+    def test_normalize_tolerates_missing_optional_values(self) -> None:
+        origin = event_origin.normalize_origin(
+            {"latitude": 1, "longitude": 2, "pager_alert": "purple", "time_utc": "2026-10-09 17:56"}
+        )
+        self.assertEqual((origin["latitude"], origin["longitude"]), (1.0, 2.0))
+        self.assertIsNone(origin["pager_alert"])
+        self.assertIsNone(origin["time_utc"])
+        self.assertIsNone(origin["magnitude"])
+
+    def test_region_uses_country_then_coordinates(self) -> None:
+        def region(latitude, longitude, code=None):
+            return event_origin.region_for(
+                {"latitude": latitude, "longitude": longitude, "country_code": code}
+            )
+
+        self.assertEqual(region(7.6, -80.8, "PA"), "Mexico, Central America & Caribbean")
+        self.assertEqual(region(53.7, 158.0, "RU"), "East Asia")
+        self.assertEqual(region(55.8, 37.6, "RU"), "Europe")
+        self.assertEqual(region(19.4, -155.3, "US"), "Oceania & Pacific")
+        # No resolved country: offshore origins fall back to coordinates.
+        self.assertEqual(region(51.8, 177.1), "North America")
+        self.assertEqual(region(4.9, -76.3), "South America")
+        self.assertEqual(region(37.5, 137.3), "East Asia")
+        self.assertEqual(region(-8.3, 121.3), "South & Southeast Asia")
+        self.assertEqual(region(-13.7, 172.2), "Oceania & Pacific")
+        self.assertEqual(region(30.3, 32.6), "Africa")
+        self.assertEqual(region(38.0, 23.7), "Europe")
+        for name in {region(lat, lon) for lat in range(-80, 81, 20) for lon in range(-180, 181, 20)}:
+            self.assertIn(name, event_origin.REGIONS)
+
+
+class EventMapTests(unittest.TestCase):
+    setUp = PublishProductTests.setUp
+    tearDown = PublishProductTests.tearDown
+    make_bundle = PublishProductTests.make_bundle
+    publish_bundle = PublishProductTests.publish_bundle
+
+    def event(self) -> dict:
+        return json.loads((self.root / "events" / "example-event" / "event.json").read_text())
+
+    def features(self) -> list:
+        data = json.loads((self.root / "data" / "events.geojson").read_text())
+        self.assertEqual(data["type"], "FeatureCollection")
+        return data["features"]
+
+    def test_publish_records_origin_and_builds_the_map(self) -> None:
+        bundle = self.make_bundle(event={"event_id": "us6000u18k", "origin": dict(ORIGIN)})
+        self.publish_bundle(bundle, "first", "--event-title", "Example <Event>", "--build")
+
+        origin = self.event()["origin"]
+        self.assertEqual(origin["event_id"], "us6000u18k")
+        self.assertEqual(origin["as_of"], "2026-10-11T17:00:00Z")
+        self.assertEqual(origin["pager_alert"], "orange")
+
+        (feature,) = self.features()
+        self.assertEqual(feature["geometry"], {"type": "Point", "coordinates": [-80.7566, 7.6069]})
+        properties = feature["properties"]
+        self.assertEqual(properties["href"], "events/example-event/")
+        self.assertEqual(properties["region"], "Mexico, Central America & Caribbean")
+        self.assertEqual(properties["magnitude"], 7.7)
+        self.assertEqual(properties["snapshots"], 1)
+        self.assertFalse(properties["expert_reviewed"])
+
+        page = (self.root / "map" / "index.html").read_text()
+        self.assertIn('href="../events/example-event/">Example &lt;Event&gt;</a>', page)
+        self.assertIn("../data/events.geojson?v=", page)
+        self.assertNotIn("{{", page)
+
+    def test_later_snapshot_updates_origin_but_earlier_one_does_not(self) -> None:
+        first = self.make_bundle("first", event={"event_id": "us1", "origin": dict(ORIGIN)})
+        self.publish_bundle(first, "first")
+        event_path = self.root / "events" / "example-event" / "event.json"
+        event = self.event()
+        event["origin"].update({"country_code": "PA", "country_name": "Panama"})
+        event_path.write_text(json.dumps(event), encoding="utf-8")
+
+        later = self.make_bundle(
+            "later",
+            snapshot={"snapshot_time": "2026-10-12T17:00:00Z"},
+            event={"event_id": "us1", "origin": {**ORIGIN, "magnitude": 7.8, "pager_alert": "red"}},
+        )
+        self.publish_bundle(later, "later")
+        origin = self.event()["origin"]
+        self.assertEqual((origin["magnitude"], origin["pager_alert"]), (7.8, "red"))
+        self.assertEqual(origin["as_of"], "2026-10-12T17:00:00Z")
+        # A bundle that could not resolve the country keeps the recorded one.
+        self.assertEqual((origin["country_code"], origin["country_name"]), ("PA", "Panama"))
+
+        earlier = self.make_bundle(
+            "earlier",
+            snapshot={"snapshot_time": "2026-10-10T17:00:00Z"},
+            event={"event_id": "us1", "origin": {**ORIGIN, "magnitude": 7.0}},
+        )
+        self.publish_bundle(earlier, "earlier")
+        self.assertEqual(self.event()["origin"]["magnitude"], 7.8)
+
+    def test_bundle_without_origin_keeps_event_on_the_list_without_a_point(self) -> None:
+        self.publish_bundle(self.make_bundle(), "first", "--build")
+        self.assertNotIn("origin", self.event())
+        (feature,) = self.features()
+        self.assertIsNone(feature["geometry"])
+        self.assertIsNone(feature["properties"]["region"])
+
+        malformed = self.make_bundle(
+            "malformed",
+            snapshot={"snapshot_time": "2026-10-12T17:00:00Z"},
+            event={"origin": {**ORIGIN, "latitude": 123}},
+        )
+        self.publish_bundle(malformed, "second", "--build")
+        self.assertNotIn("origin", self.event())
+
+    def test_map_output_is_deterministic_and_counts_current_products(self) -> None:
+        bundle = self.make_bundle(event={"event_id": "us1", "origin": dict(ORIGIN)})
+        self.publish_bundle(bundle, "original", "--build")
+        self.publish_bundle(
+            bundle, "revised", "--supersedes", "original", "--expert-reviewer", "Selim", "--build"
+        )
+        (feature,) = self.features()
+        self.assertEqual(feature["properties"]["snapshots"], 1)
+        self.assertTrue(feature["properties"]["expert_reviewed"])
+
+        outputs = [self.root / "data" / "events.geojson", self.root / "map" / "index.html"]
+        before = [path.read_bytes() for path in outputs]
+        build_site.build_site()
+        self.assertEqual(before, [path.read_bytes() for path in outputs])
+
+    def test_set_event_origin_reads_a_usgs_feature(self) -> None:
+        self.publish_bundle(self.make_bundle(), "first")
+        feature = {
+            "id": "us6000u18k",
+            "properties": {
+                "mag": 7.7,
+                "magType": "mww",
+                "place": "10 km WSW of Pitaloza Arriba, Panama",
+                "time": 1791568565537,
+                "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u18k",
+                "alert": "orange",
+                "ids": ",us6000u18k,pt26282000,",
+            },
+            "geometry": {"type": "Point", "coordinates": [-80.7566, 7.6069, 10]},
+        }
+        feature_file = Path(self.temporary_directory.name) / "feature.json"
+        feature_file.write_text(json.dumps(feature), encoding="utf-8")
+
+        def run(*options: str) -> None:
+            set_event_origin.set_event_origin(
+                set_event_origin._parse_args(
+                    ["--event-slug", "example-event", "--feature-file", str(feature_file), *options]
+                )
+            )
+
+        run("--usgs-id", "pt26282000", "--country-code", "PA", "--country-name", "Panama",
+            "--as-of", "2026-12-08T00:00:00Z", "--build")
+        origin = self.event()["origin"]
+        self.assertEqual(origin["time_utc"], "2026-10-09T17:56:05Z")
+        self.assertEqual((origin["latitude"], origin["longitude"], origin["depth_km"]), (7.6069, -80.7566, 10.0))
+        self.assertEqual((origin["pager_alert"], origin["country_code"]), ("orange", "PA"))
+        self.assertEqual(origin["as_of"], "2026-12-08T00:00:00Z")
+        self.assertEqual(len(self.event()["products"]), 1)
+        self.assertEqual(self.features()[0]["properties"]["country"], "Panama")
+
+        with self.assertRaises(ValueError):
+            run("--usgs-id", "us7000zzzz")
+        with self.assertRaises(ValueError):
+            set_event_origin.set_event_origin(
+                set_event_origin._parse_args(
+                    ["--event-slug", "missing-event", "--usgs-id", "us6000u18k",
+                     "--feature-file", str(feature_file)]
+                )
+            )
 
 
 if __name__ == "__main__":

@@ -22,5 +22,21 @@
       "manifest_path": "products/snapshot-first10d-20240111/manifest.json"
     }
   ],
-  "latest_product_slug": "snapshot-first10d-20240111"
+  "latest_product_slug": "snapshot-first10d-20240111",
+  "origin": {
+    "source": "usgs",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000m0xl",
+    "event_id": "us6000m0xl",
+    "time_utc": "2024-01-01T07:10:09Z",
+    "latitude": 37.4874,
+    "longitude": 137.271,
+    "depth_km": 10.0,
+    "magnitude": 7.5,
+    "magnitude_type": "mww",
+    "place": "2024 Noto Peninsula, Japan Earthquake",
+    "country_name": "Japan",
+    "country_code": "JP",
+    "pager_alert": "red",
+    "as_of": "2026-12-09T06:54:41Z"
+  }
 }
