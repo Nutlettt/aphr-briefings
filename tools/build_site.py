@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 from event_origin import normalize_origin, region_for
 
 ROOT = Path(__file__).resolve().parents[1]
-MAP_ASSET_VERSION = "20261209-map"
+MAP_ASSET_VERSION = "20261209-map2"
 _TEMPLATE_TOKEN = re.compile(r"{{\s*([a-z][a-z0-9_]*)\s*}}")
 _TEMPLATE_LINE = re.compile(
     r"^[ \t]*{{\s*([a-z][a-z0-9_]*)\s*}}[ \t]*$", re.MULTILINE
