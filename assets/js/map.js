@@ -4,8 +4,23 @@
 import * as maplibregl from "../vendor/maplibre-gl/maplibre-gl.mjs";
 
 const app = document.getElementById("map-app");
-const SITE_ROOT = app.dataset.siteRoot || "../";
+const SITE_ROOT = siteRoot();
 const TILE_HOST = "https://tiles.openfreemap.org";
+
+// The briefings are published on the main site. A copy of this page on any
+// other host links to them there; the main site and a local preview use
+// relative links.
+function siteRoot() {
+  const relative = app.dataset.siteRoot || "../";
+  let main;
+  try {
+    main = new URL(app.dataset.siteUrl);
+  } catch {
+    return relative;
+  }
+  const local = ["localhost", "127.0.0.1", "[::1]", ""].includes(location.hostname);
+  return local || location.hostname === main.hostname ? relative : main.href;
+}
 const ALERTS = ["red", "orange", "yellow", "green", "none"];
 const ALERT_LABEL = {
   red: "Red",
@@ -1468,6 +1483,7 @@ function showStatus(message) {
 }
 
 async function start() {
+  document.querySelector(".panel-home").setAttribute("href", SITE_ROOT);
   applyTheme(preferredTheme(), { restyle: false });
   renderLegend();
   setPanelState(NARROW.matches ? "peek" : "open");

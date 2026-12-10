@@ -16,7 +16,10 @@ from urllib.parse import urlsplit
 from event_origin import normalize_origin, region_for
 
 ROOT = Path(__file__).resolve().parents[1]
-MAP_ASSET_VERSION = "20261209-map2"
+MAP_ASSET_VERSION = "20261210-map3"
+# Where the briefings are published. The map page links here when a copy of
+# it is served from another host.
+PUBLIC_SITE_URL = "https://k-mosalam.github.io/aphr-briefings/"
 _TEMPLATE_TOKEN = re.compile(r"{{\s*([a-z][a-z0-9_]*)\s*}}")
 _TEMPLATE_LINE = re.compile(
     r"^[ \t]*{{\s*([a-z][a-z0-9_]*)\s*}}[ \t]*$", re.MULTILINE
@@ -755,7 +758,7 @@ def _build_event_map(events: Iterable[Dict[str, Any]]) -> None:
 
     static_items = "\n".join(
         (
-            f'<li><a href="../{escape(feature["properties"]["href"], quote=True)}">'
+            f'<li><a href="{PUBLIC_SITE_URL}{escape(feature["properties"]["href"], quote=True)}">'
             f'{escape(feature["properties"]["title"])}</a>'
             + (
                 f' ({_format_date(feature["properties"]["event_date"])})'
@@ -771,6 +774,7 @@ def _build_event_map(events: Iterable[Dict[str, Any]]) -> None:
         {
             "page_title": "APHR Event Map",
             "asset_version": MAP_ASSET_VERSION,
+            "site_url": PUBLIC_SITE_URL,
             "data_version": hashlib.sha256(data.encode("utf-8")).hexdigest()[:12],
             "static_event_list": static_items,
         },
