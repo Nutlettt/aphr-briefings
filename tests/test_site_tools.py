@@ -447,7 +447,12 @@ class EventMapTests(unittest.TestCase):
         self.assertFalse(properties["expert_reviewed"])
 
         page = (self.root / "map" / "index.html").read_text()
-        self.assertIn('href="../events/example-event/">Example &lt;Event&gt;</a>', page)
+        # A copy of the map on another host links to the briefings on the
+        # public site, which the page names for the script and the fallback.
+        site = build_site.PUBLIC_SITE_URL
+        self.assertIn(f'data-site-root="../" data-site-url="{site}"', page)
+        self.assertIn(f'href="{site}events/example-event/">Example &lt;Event&gt;</a>', page)
+        self.assertIn(f'<a href="{site}">Back to APHR Events</a>', page)
         self.assertIn("../data/events.geojson?v=", page)
         self.assertNotIn("{{", page)
 
