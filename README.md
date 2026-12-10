@@ -212,6 +212,12 @@ The download button on the map saves a PNG of the current view with a title,
 legend, and attribution. It is meant for pages that cannot embed the map and
 link to it with a static image instead.
 
+The map page can also be served by itself from another host: copy `map/`,
+`assets/`, and `data/` (or the whole repository) there. On any host other
+than the public site or a local preview, its links to the briefings and to the
+home page go to `PUBLIC_SITE_URL` in `tools/build_site.py`. The page works at
+`/map/` and as the document at the top of the host.
+
 ## Publication branches
 
 The usual frontend checkout has two remotes with deliberately different roles:
