@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 from event_origin import normalize_origin, region_for
 
 ROOT = Path(__file__).resolve().parents[1]
-MAP_ASSET_VERSION = "20261210-map3"
+MAP_ASSET_VERSION = "20261213-map4"
 # Where the briefings are published. The map page links here when a copy of
 # it is served from another host.
 PUBLIC_SITE_URL = "https://k-mosalam.github.io/aphr-briefings/"
