@@ -1025,11 +1025,11 @@ function buildStyle() {
         id: "event-magnitude",
         type: "symbol",
         source: "events",
-        filter: ["all", isEvent, [">=", ["get", "mag"], 6.95], ["!=", ["get", "mag_label"], ""]],
+        filter: ["all", isEvent, [">=", ["get", "mag"], 4.95], ["!=", ["get", "mag_label"], ""]],
         layout: {
           "text-field": ["get", "mag_label"],
           "text-font": ["Noto Sans Bold"],
-          "text-size": ["interpolate", ["linear"], ["get", "mag"], 7, 11, 8, 13.5],
+          "text-size": ["interpolate", ["linear"], ["get", "mag"], 5, 8, 6, 9.5, 7, 11, 8, 13.5],
           "text-allow-overlap": true,
           "text-ignore-placement": true,
           "symbol-sort-key": ["-", 0, ["get", "mag"]],
