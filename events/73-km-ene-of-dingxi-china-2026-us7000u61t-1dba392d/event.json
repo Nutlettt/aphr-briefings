@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "slug": "73-km-ene-of-dingxi-china-2026-us7000u61t-1dba392d",
+  "title": "73 km ENE of Dingxi, China",
+  "event_type": "Earthquake",
+  "event_date": "2026-12-14",
+  "tag": "Snapshot briefing",
+  "meta": "2026-12-14 · 27 sources · 31/146 facts cited",
+  "description": "Automated APHR products for 73 km ENE of Dingxi, China.",
+  "products": [
+    {
+      "slug": "snapshot-20261215-000000z",
+      "title": "Snapshot briefing · Dec 15, 2026",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-12-15T00:04:19.341671Z",
+      "counts": {
+        "facts_cited": 31,
+        "facts_total": 146,
+        "sources": 27
+      },
+      "summary": "Website-ready APHR snapshot briefing with 27 sources and 31/146 cited facts.",
+      "manifest_path": "products/snapshot-20261215-000000z/manifest.json",
+      "snapshot_time": "2026-12-15T00:00:00Z"
+    }
+  ],
+  "latest_product_slug": "snapshot-20261215-000000z",
+  "origin": {
+    "source": "usgs",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61t",
+    "event_id": "us7000u61t",
+    "time_utc": "2026-12-13T21:13:20Z",
+    "latitude": 35.8443,
+    "longitude": 105.3684,
+    "depth_km": 10.0,
+    "magnitude": 5.4,
+    "magnitude_type": "mww",
+    "place": "73 km ENE of Dingxi, China",
+    "country_name": null,
+    "country_code": null,
+    "pager_alert": "yellow",
+    "as_of": "2026-12-15T00:00:00Z"
+  }
+}
