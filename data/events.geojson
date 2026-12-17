@@ -25,10 +25,10 @@
     "country": null,
     "region": "East Asia",
     "pager_alert": "yellow",
-    "pager_as_of": "2026-12-16T00:00:00Z",
+    "pager_as_of": "2026-12-17T00:00:00Z",
     "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61t",
-    "snapshots": 2,
-    "latest_snapshot": "2026-12-16T00:00:00+00:00",
+    "snapshots": 3,
+    "latest_snapshot": "2026-12-17T00:00:00+00:00",
     "temporal_analysis": false,
     "expert_reviewed": false
    }
