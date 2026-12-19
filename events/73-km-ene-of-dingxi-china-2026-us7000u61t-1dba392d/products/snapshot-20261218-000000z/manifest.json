@@ -1,0 +1,76 @@
+{
+  "event_title": "73 km ENE of Dingxi, China",
+  "assets": {
+    "intensity_image": "assets/intensity.jpg",
+    "pager_images": [
+      "assets/pager_1.png",
+      "assets/pager_2.png"
+    ]
+  },
+  "content_path": "content.html",
+  "event_date": "2026-12-14",
+  "schema_version": "1.0",
+  "bundle_type": "aphr_web_product",
+  "sections": [
+    {
+      "id": "introduction",
+      "title": "Introduction"
+    },
+    {
+      "id": "building",
+      "title": "Building Damage"
+    },
+    {
+      "id": "infrastructure",
+      "title": "Infrastructure Impact"
+    },
+    {
+      "id": "resilience",
+      "title": "Resilience and Recovery"
+    },
+    {
+      "id": "references",
+      "title": "References"
+    }
+  ],
+  "product_type": "snapshot_briefing",
+  "counts": {
+    "facts_cited": 24,
+    "facts_total": 156,
+    "sources": 23
+  },
+  "generated_at": "2026-12-18T00:06:06.174017Z",
+  "title": "73 km ENE of Dingxi, China",
+  "evidence": {
+    "package_id": "pkg_4d35f1f59b99af0856090e36c7227097e556d439211fb6139dffaf80ef058389",
+    "schema_version": "1.0",
+    "event_context_hash": "1c27205060a60edd948581c2410b2fd5b76c3169cb04a1482aea7222a16a7ad5"
+  },
+  "event": {
+    "event_id": "us7000u61t",
+    "event_context_hash": "1c27205060a60edd948581c2410b2fd5b76c3169cb04a1482aea7222a16a7ad5",
+    "origin": {
+      "source": "usgs",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61t",
+      "time_utc": "2026-12-13T21:13:20Z",
+      "latitude": 35.8443,
+      "longitude": 105.3684,
+      "depth_km": 10.0,
+      "magnitude": 5.4,
+      "magnitude_type": "mww",
+      "place": "73 km ENE of Dingxi, China",
+      "country_name": null,
+      "country_code": null,
+      "pager_alert": "yellow"
+    }
+  },
+  "snapshot": {
+    "event_id": "us7000u61t",
+    "run_id": "us7000u61t__20261218T000000Z",
+    "snapshot_id": "us7000u61t__20261218T000000Z",
+    "snapshot_time": "2026-12-18T00:00:00Z",
+    "status": "completed"
+  },
+  "event_slug": "73-km-ene-of-dingxi-china-2026-us7000u61t-1dba392d",
+  "product_slug": "snapshot-20261218-000000z"
+}
