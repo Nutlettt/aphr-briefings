@@ -1238,7 +1238,7 @@ function startMap() {
   map.once("load", () => {
     reveal();
     // The credit starts collapsed where it would run into the legend.
-    if (window.innerWidth < 1120) {
+    if (window.innerWidth < 1260) {
       app.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
     }
     fitToEvents({ animate: false });
@@ -1417,6 +1417,30 @@ function exportImage() {
     }
     context.fillStyle = cssColor("--text-3");
     context.fillText("PAGER alert", x, top + 24 * ratio);
+
+    // Name the numbered cluster circles too, where the footer has room.
+    x -= context.measureText("PAGER alert").width + 24 * ratio;
+    const grouped = "Grouped events";
+    const radius = 9 * ratio;
+    const groupedStart = x - context.measureText(grouped).width - 8 * ratio - radius * 2;
+    context.font = `600 ${16 * ratio}px ${font}`;
+    if (groupedStart > pad + context.measureText("APHR Event Map").width + 24 * ratio) {
+      context.font = `${12 * ratio}px ${font}`;
+      context.fillStyle = cssColor("--text-2");
+      context.fillText(grouped, x, top + 24 * ratio);
+      x -= context.measureText(grouped).width + 8 * ratio + radius;
+      context.beginPath();
+      context.arc(x, top + 24 * ratio, radius - ratio, 0, Math.PI * 2);
+      context.fillStyle = cssColor("--cluster-fill");
+      context.fill();
+      context.lineWidth = 2 * ratio;
+      context.strokeStyle = cssColor("--text-3");
+      context.stroke();
+      context.textAlign = "center";
+      context.fillStyle = cssColor("--cluster-text");
+      context.font = `700 ${10 * ratio}px ${font}`;
+      context.fillText("2", x, top + 24 * ratio);
+    }
 
     output.toBlob((blob) => {
       if (!blob) return;

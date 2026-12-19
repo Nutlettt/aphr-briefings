@@ -37,6 +37,8 @@ body[data-theme="light"] {
   --shadow-panel: 0 0 0 0.5px rgb(0 0 0 / 9%), 0 1px 2px rgb(0 0 0 / 4%), 0 12px 36px rgb(0 0 0 / 12%);
   --shadow-control: 0 0 0 0.5px rgb(0 0 0 / 9%), 0 1px 2px rgb(0 0 0 / 5%), 0 4px 14px rgb(0 0 0 / 9%);
   --pin-ink: rgb(0 0 0 / 82%);
+  --cluster-fill: #ffffff;
+  --cluster-text: #1d1d1f;
   --pager-red: #ff3b30;
   --pager-orange: #ff9500;
   --pager-yellow: #ffcc00;
@@ -68,6 +70,8 @@ body[data-theme="dark"] {
   --shadow-panel: 0 0 0 0.5px rgb(255 255 255 / 14%), 0 12px 40px rgb(0 0 0 / 55%);
   --shadow-control: 0 0 0 0.5px rgb(255 255 255 / 14%), 0 4px 16px rgb(0 0 0 / 45%);
   --pin-ink: rgb(0 0 0 / 82%);
+  --cluster-fill: #2c2c2e;
+  --cluster-text: #f5f5f7;
   --pager-red: #ff453a;
   --pager-orange: #ff9f0a;
   --pager-yellow: #ffd60a;
@@ -923,6 +927,26 @@ body[data-projection="mercator"] .icon-flat {
   gap: 5px;
 }
 
+.legend-cluster {
+  gap: 6px;
+}
+
+/* Matches the cluster circles drawn by map.js (BASEMAP clusterFill/clusterText). */
+.cluster-swatch {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  place-items: center;
+  border: 2px solid var(--text-3);
+  border-radius: 50%;
+  background: var(--cluster-fill);
+  color: var(--cluster-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
 /* Event card */
 
 .event-card {
@@ -1298,12 +1322,13 @@ body[data-theme="dark"] .maplibregl-ctrl-attrib-button {
   display: none;
 }
 
-@media (max-width: 1360px) {
+/* Below this width the full legend would run into the map credit. */
+@media (max-width: 1499px) {
   .legend-magnitude {
     display: none;
   }
 
-  .legend-block + .legend-block {
+  .legend-magnitude + .legend-block {
     margin-left: 0;
     padding-left: 0;
     border-left: 0;
@@ -1426,7 +1451,8 @@ body[data-theme="dark"] .maplibregl-ctrl-attrib-button {
     font-size: 11.5px;
   }
 
-  .map-legend .legend-label {
+  .map-legend .legend-label,
+  .legend-cluster {
     display: none;
   }
 
