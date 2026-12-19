@@ -7,8 +7,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     105.3684,
-     35.8443
+     105.37,
+     35.844
     ]
    },
    "properties": {
@@ -21,14 +21,14 @@
     "magnitude": 5.4,
     "magnitude_type": "mww",
     "depth_km": 10.0,
-    "place": "73 km ENE of Dingxi, China",
+    "place": "74 km ENE of Dingxi, China",
     "country": null,
     "region": "East Asia",
     "pager_alert": "yellow",
-    "pager_as_of": "2026-12-18T00:00:00Z",
+    "pager_as_of": "2026-12-19T00:00:00Z",
     "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61t",
-    "snapshots": 4,
-    "latest_snapshot": "2026-12-18T00:00:00+00:00",
+    "snapshots": 5,
+    "latest_snapshot": "2026-12-19T00:00:00+00:00",
     "temporal_analysis": false,
     "expert_reviewed": false
    }
