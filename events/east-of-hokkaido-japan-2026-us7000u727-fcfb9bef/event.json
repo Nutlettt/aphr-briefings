@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "slug": "east-of-hokkaido-japan-2026-us7000u727-fcfb9bef",
+  "title": "East of Hokkaido, Japan",
+  "event_type": "Earthquake",
+  "event_date": "2026-12-18",
+  "tag": "Snapshot briefing",
+  "meta": "2026-12-18 · 18 sources · 22/61 facts cited",
+  "description": "Automated APHR products for East of Hokkaido, Japan.",
+  "products": [
+    {
+      "slug": "snapshot-20261219-000000z",
+      "title": "Snapshot briefing · Dec 19, 2026",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-12-19T00:09:39.843798Z",
+      "counts": {
+        "facts_cited": 22,
+        "facts_total": 61,
+        "sources": 18
+      },
+      "summary": "Website-ready APHR snapshot briefing with 18 sources and 22/61 cited facts.",
+      "manifest_path": "products/snapshot-20261219-000000z/manifest.json",
+      "snapshot_time": "2026-12-19T00:00:00Z"
+    }
+  ],
+  "latest_product_slug": "snapshot-20261219-000000z",
+  "origin": {
+    "source": "usgs",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727",
+    "event_id": "us7000u727",
+    "time_utc": "2026-12-18T12:54:45Z",
+    "latitude": 44.0264,
+    "longitude": 147.6085,
+    "depth_km": 79.74,
+    "magnitude": 7.1,
+    "magnitude_type": "mww",
+    "place": "East of Hokkaido, Japan",
+    "country_name": null,
+    "country_code": null,
+    "pager_alert": "yellow",
+    "as_of": "2026-12-19T00:00:00Z"
+  }
+}

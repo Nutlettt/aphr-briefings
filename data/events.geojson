@@ -3,6 +3,38 @@
  "features": [
   {
    "type": "Feature",
+   "id": "east-of-hokkaido-japan-2026-us7000u727-fcfb9bef",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.6085,
+     44.0264
+    ]
+   },
+   "properties": {
+    "slug": "east-of-hokkaido-japan-2026-us7000u727-fcfb9bef",
+    "title": "East of Hokkaido, Japan",
+    "href": "events/east-of-hokkaido-japan-2026-us7000u727-fcfb9bef/",
+    "event_type": "Earthquake",
+    "event_date": "2026-12-18",
+    "time_utc": "2026-12-18T12:54:45Z",
+    "magnitude": 7.1,
+    "magnitude_type": "mww",
+    "depth_km": 79.74,
+    "place": "East of Hokkaido, Japan",
+    "country": null,
+    "region": "East Asia",
+    "pager_alert": "yellow",
+    "pager_as_of": "2026-12-19T00:00:00Z",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727",
+    "snapshots": 1,
+    "latest_snapshot": "2026-12-19T00:00:00+00:00",
+    "temporal_analysis": false,
+    "expert_reviewed": false
+   }
+  },
+  {
+   "type": "Feature",
    "id": "73-km-ene-of-dingxi-china-2026-us7000u61t-1dba392d",
    "geometry": {
     "type": "Point",
