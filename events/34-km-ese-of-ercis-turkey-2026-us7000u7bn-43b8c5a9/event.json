@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "slug": "34-km-ese-of-ercis-turkey-2026-us7000u7bn-43b8c5a9",
+  "title": "34 km ESE of Erciş, Turkey",
+  "event_type": "Earthquake",
+  "event_date": "2026-12-20",
+  "tag": "Snapshot briefing",
+  "meta": "2026-12-20 · 16 sources · 22/115 facts cited",
+  "description": "Automated APHR products for 34 km ESE of Erciş, Turkey.",
+  "products": [
+    {
+      "slug": "snapshot-20261221-000000z",
+      "title": "Snapshot briefing · Dec 21, 2026",
+      "product_type": "snapshot_briefing",
+      "generated_at": "2026-12-21T00:06:30.242224Z",
+      "counts": {
+        "facts_cited": 22,
+        "facts_total": 115,
+        "sources": 16
+      },
+      "summary": "Website-ready APHR snapshot briefing with 16 sources and 22/115 cited facts.",
+      "manifest_path": "products/snapshot-20261221-000000z/manifest.json",
+      "snapshot_time": "2026-12-21T00:00:00Z"
+    }
+  ],
+  "latest_product_slug": "snapshot-20261221-000000z",
+  "origin": {
+    "source": "usgs",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7bn",
+    "event_id": "us7000u7bn",
+    "time_utc": "2026-12-19T21:36:22Z",
+    "latitude": 38.91,
+    "longitude": 43.7259,
+    "depth_km": 10.0,
+    "magnitude": 5.8,
+    "magnitude_type": "mww",
+    "place": "34 km ESE of Erciş, Turkey",
+    "country_name": null,
+    "country_code": null,
+    "pager_alert": "yellow",
+    "as_of": "2026-12-21T00:00:00Z"
+  }
+}

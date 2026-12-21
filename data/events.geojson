@@ -3,6 +3,38 @@
  "features": [
   {
    "type": "Feature",
+   "id": "34-km-ese-of-ercis-turkey-2026-us7000u7bn-43b8c5a9",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     43.7259,
+     38.91
+    ]
+   },
+   "properties": {
+    "slug": "34-km-ese-of-ercis-turkey-2026-us7000u7bn-43b8c5a9",
+    "title": "34 km ESE of Erciş, Turkey",
+    "href": "events/34-km-ese-of-ercis-turkey-2026-us7000u7bn-43b8c5a9/",
+    "event_type": "Earthquake",
+    "event_date": "2026-12-20",
+    "time_utc": "2026-12-19T21:36:22Z",
+    "magnitude": 5.8,
+    "magnitude_type": "mww",
+    "depth_km": 10.0,
+    "place": "34 km ESE of Erciş, Turkey",
+    "country": null,
+    "region": "Europe",
+    "pager_alert": "yellow",
+    "pager_as_of": "2026-12-21T00:00:00Z",
+    "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7bn",
+    "snapshots": 1,
+    "latest_snapshot": "2026-12-21T00:00:00+00:00",
+    "temporal_analysis": false,
+    "expert_reviewed": false
+   }
+  },
+  {
+   "type": "Feature",
    "id": "east-of-hokkaido-japan-2026-us7000u727-fcfb9bef",
    "geometry": {
     "type": "Point",
