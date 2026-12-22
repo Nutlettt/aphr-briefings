@@ -11,7 +11,7 @@ import shutil
 from pathlib import Path
 from typing import Any, Dict, List
 
-from build_site import build_site, reviewer_url
+from build_site import build_site, default_event_meta, reviewer_url
 from event_origin import normalize_origin
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -197,18 +197,6 @@ def _should_set_latest_snapshot(
     return _product_sort_key(product) >= _product_sort_key(latest_product)
 
 
-def _default_event_meta(manifest: Dict[str, Any], event_date: str) -> str:
-    counts = manifest.get("counts", {})
-    bits: List[str] = []
-    if event_date:
-        bits.append(event_date)
-    if counts.get("sources") is not None:
-        bits.append(f"{counts['sources']} sources")
-    if counts.get("facts_cited") is not None and counts.get("facts_total") is not None:
-        bits.append(f"{counts['facts_cited']}/{counts['facts_total']} facts cited")
-    return " · ".join(bits)
-
-
 def _default_product_summary(manifest: Dict[str, Any]) -> str:
     counts = manifest.get("counts", {})
     if _is_temporal_product(manifest):
@@ -370,7 +358,7 @@ def publish(args: argparse.Namespace) -> Path:
             "event_type": args.event_type or "Earthquake",
             "event_date": event_date,
             "tag": args.event_tag or event.get("tag") or _format_product_type(manifest.get("product_type", "")),
-            "meta": args.event_meta or event.get("meta") or _default_event_meta(manifest, event_date),
+            "meta": args.event_meta or event.get("meta") or default_event_meta(manifest.get("counts", {}), event_date),
             "description": args.event_description
             or event.get("description")
             or f"Automated APHR products for {event_title}.",
