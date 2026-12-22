@@ -232,8 +232,40 @@ def _clean_event_meta_bit(value: str) -> str:
     return cleaned.strip()
 
 
+def default_event_meta(counts: Dict[str, Any], event_date: str) -> str:
+    """Summarize one product's counts for an event header."""
+    bits: List[str] = []
+    if event_date:
+        bits.append(event_date)
+    if counts.get("sources") is not None:
+        bits.append(f"{counts['sources']} sources")
+    if counts.get("facts_cited") is not None and counts.get("facts_total") is not None:
+        bits.append(f"{counts['facts_cited']}/{counts['facts_total']} facts cited")
+    return " · ".join(bits)
+
+
+def _current_event_meta(event: Dict[str, Any]) -> str:
+    """Return the event's meta text, following the latest product's counts.
+
+    The publisher writes a generated meta text once, when an event's first
+    product is imported. Text that matches the generated form of any product is
+    therefore replaced by the latest product's; hand-written text is kept.
+    """
+    meta = str(event.get("meta") or "")
+    date = str(event.get("event_date") or "")
+    products = event.get("products", [])
+    generated = {default_event_meta(_product_counts(item), date) for item in products}
+    latest = next(
+        (item for item in products if item.get("slug") == event.get("latest_product_slug")),
+        None,
+    )
+    if meta and latest is not None and meta in generated:
+        return default_event_meta(_product_counts(latest), date)
+    return meta
+
+
 def _extract_event_meta(event: Dict[str, Any]) -> List[str]:
-    meta = str(event.get("meta", ""))
+    meta = _current_event_meta(event)
     bits = []
     for bit in meta.split("·"):
         cleaned = _clean_event_meta_bit(bit)

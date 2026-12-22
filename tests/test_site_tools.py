@@ -224,6 +224,26 @@ class PublishProductTests(unittest.TestCase):
         self.assertIn('href="../refined-v2/"', (original / "index.html").read_text())
         self.assertIn('href="../refined-v2/"', (revised / "index.html").read_text())
 
+    def test_event_header_follows_the_latest_snapshot_counts(self) -> None:
+        def counts(sources, cited, total):
+            return {"sources": sources, "facts_cited": cited, "facts_total": total}
+
+        first = self.make_bundle("first", counts=counts(16, 22, 115))
+        page = self.publish_bundle(first, "first", "--build").parent.parent / "index.html"
+        self.assertIn("22/115 facts cited", page.read_text())
+
+        later = self.make_bundle(
+            "later", counts=counts(15, 17, 150), snapshot={"snapshot_time": "2026-10-12T17:00:00Z"}
+        )
+        self.publish_bundle(later, "later", "--build")
+        self.assertIn("17/150 facts cited", page.read_text())
+        self.assertIn("15 sources", page.read_text())
+        self.assertNotIn("22/115 facts cited", page.read_text().split("timeline", 1)[0])
+
+        # A hand-written header text stays as written.
+        self.publish_bundle(later, "third", "--event-meta", "Field team deployed", "--build")
+        self.assertIn("Field team deployed", page.read_text())
+
     def test_invalid_review_metadata_creates_no_publication_files(self) -> None:
         bundle = self.make_bundle()
         self.publish_bundle(bundle, "original")

@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "title": "Snapshot briefing · Dec 22, 2026 00:00 UTC · Revised",
+  "sections": [
+    {
+      "id": "introduction",
+      "title": "Introduction"
+    },
+    {
+      "id": "building",
+      "title": "Building Damage"
+    },
+    {
+      "id": "infrastructure",
+      "title": "Infrastructure Impact"
+    },
+    {
+      "id": "resilience",
+      "title": "Resilience and Recovery"
+    },
+    {
+      "id": "references",
+      "title": "References"
+    }
+  ],
+  "generated_at": "2026-12-22T21:08:20.570055Z",
+  "product_type": "snapshot_briefing",
+  "event_title": "34 km ESE of Erciş, Turkey",
+  "bundle_type": "aphr_web_product",
+  "assets": {
+    "intensity_image": "assets/intensity.jpg",
+    "pager_images": [
+      "assets/pager_1.png",
+      "assets/pager_2.png"
+    ]
+  },
+  "content_path": "content.html",
+  "event_date": "2026-12-20",
+  "counts": {
+    "facts_cited": 23,
+    "facts_total": 156,
+    "sources": 20
+  },
+  "evidence": {
+    "package_id": "pkg_e411af67bd4b5580cf791c39ba9ab510e1dfb5ab0b8fb2c9bdb89275d22c7366",
+    "schema_version": "1.0",
+    "event_context_hash": "cfb11c83626470883325d6aae59f98df82c0f609e25251811803a113b569f54f"
+  },
+  "event": {
+    "event_id": "us7000u7bn",
+    "event_context_hash": "cfb11c83626470883325d6aae59f98df82c0f609e25251811803a113b569f54f",
+    "origin": {
+      "source": "usgs",
+      "source_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7bn",
+      "time_utc": "2026-12-19T21:36:22Z",
+      "latitude": 38.91,
+      "longitude": 43.7259,
+      "depth_km": 10.0,
+      "magnitude": 5.8,
+      "magnitude_type": "mww",
+      "place": "34 km ESE of Erciş, Turkey",
+      "country_name": null,
+      "country_code": null,
+      "pager_alert": "yellow"
+    }
+  },
+  "snapshot": {
+    "event_id": "us7000u7bn",
+    "run_id": "20261222T000000Z-refined-1",
+    "snapshot_id": "20261222T000000Z-refined-1",
+    "snapshot_time": "2026-12-22T00:00:00Z",
+    "status": "completed"
+  },
+  "event_slug": "34-km-ese-of-ercis-turkey-2026-us7000u7bn-43b8c5a9",
+  "product_slug": "snapshot-20261222-000000z-refined-1"
+}
